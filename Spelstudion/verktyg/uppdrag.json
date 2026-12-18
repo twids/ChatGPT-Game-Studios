@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Komma igång", "icon": "compass",
+    "tasks": [
+      {
+        "id": "start", "name": "Starta studion", "guide": "",
+        "lead": "Berätta var du är i processen, eller lämna fältet tomt så frågar studion vad du vill göra.",
+        "hint": "Skriv fritt om dina mål, erfarenheter eller önskemål …",
+        "request": "Starta studion. Om inget underlag finns, fråga om jag vill utforska spelidéer, utgå från en egen idé eller fortsätta ett befintligt projekt. Om du redan har sammanhang, föreslå ett lämpligt första steg utifrån det. Vänta med att bygga."
+      },
+      {
+        "id": "ideas", "name": "Utforska spelidéer", "guide": "ide",
+        "lead": "Få tre tydligt olika riktningar och ett sätt att prova varje idé i liten skala.",
+        "hint": "Vilken känsla vill du skapa? Har du en målgrupp, genre eller tidsram?",
+        "request": "Ge mig tre originella spelidéer med olika beslut för spelaren. Beskriv handling, lockelse, största risk och ett billigt första prov för varje idé. Rekommendera en utifrån mina ramar och låt mig välja. Ingen kod ännu."
+      },
+      {
+        "id": "brief", "name": "Skriv en spelbrief", "guide": "ide",
+        "lead": "Samla spelarens mål, den första minuten och gränsen för en första version på en sida.",
+        "hint": "Beskriv din idé. Vad ska spelaren få uppleva och vad är redan bestämt?",
+        "request": "Gör en kort spelbrief. Bevara mina egna formuleringar för kärnan, skilj beslut från förslag och ge testbara kriterier för första versionen. Markera vad som kan vänta. Håll dig till design."
+      },
+      {
+        "id": "adopt", "name": "Ta över ett projekt", "guide": "teknik",
+        "lead": "Kartlägg ett befintligt spel och identifiera en första säker ändring.",
+        "hint": "Vad finns redan och vilka filer kan du dela i chatten?",
+        "request": "Inventera befintligt spel utan att ändra det. Kontrollera tillgängligt underlag, version, startväg och testläge. Beskriv vilka delar som hänger ihop, eventuella luckor och rekommenderad första åtgärd. Be bara om filer som behövs."
+      }
+    ]
+  },
+  {
+    "name": "Speldesign", "icon": "shapes",
+    "tasks": [
+      {
+        "id": "rules", "name": "Utforma spelregler", "guide": "design",
+        "lead": "Beskriv hur ett system ska bete sig, även när spelaren gör något oväntat.",
+        "hint": "Vilken mekanik vill du utveckla? Vilket beslut ska den göra intressant?",
+        "request": "Utforma det valda spelsystemet. Visa villkor, tillstånd, handlingar, resultat, återkoppling och gränsfall i en liten tabell. Föreslå justerbara värden med enheter och ett test som kan avslöja en dålig strategi eller obalans."
+      },
+      {
+        "id": "level", "name": "Planera en bana", "guide": "design",
+        "lead": "Forma ett flöde där spelaren upptäcker, övar och använder en förmåga.",
+        "hint": "Beskriv mekaniken, miljön, svårighetsgraden och spelarens förkunskaper.",
+        "request": "Planera en bana eller spelbar sekvens. Rita en enkel textkarta, beskriv avsikten med varje del, vägval och återhämtning. Kontrollera att nycklar, lås och omstarter inte skapar oavsiktliga återvändsgränder."
+      },
+      {
+        "id": "story", "name": "Berättelse och dialog", "guide": "design",
+        "lead": "Knyt en scen till spelarens val och visa vad spelet behöver komma ihåg.",
+        "hint": "Vilka personer, tidigare beslut, teman eller händelser är viktiga?",
+        "request": "Utveckla en avgränsad scen utifrån befintliga fakta. Beskriv spelarens roll, val och konsekvenser, ange vilka tillstånd som läses och sparas och skriv ett kort dialogprov på spelets språk. Kontrollera vad som händer vid omspel."
+      },
+      {
+        "id": "art", "name": "Bild och ljud", "guide": "design",
+        "lead": "Ta fram en sammanhållen riktning och en prioriterad lista över resurser.",
+        "hint": "Vilken stämning, kamera och teknik vill du arbeta med?",
+        "request": "Ta fram bild- och ljudriktning för en representativ spelsituation. Ange form, färg, kamera, rörelse, ljudsignaler och vad som behöver synas tydligast. Prioritera en liten tillgångslista med specifikationer och kontroll av användningsrätt."
+      },
+      {
+        "id": "ux", "name": "Granska gränssnittet", "guide": "design",
+        "lead": "Kontrollera läsbarhet, navigering, återkoppling och tillgänglighet.",
+        "hint": "Beskriv skärmen eller bifoga en bild i chatten. Vilka enheter och styrsätt gäller?",
+        "request": "Granska hur spelaren hittar, förstår och använder gränssnittet. Bedöm fokus, läsbarhet, styrning, felhantering, färgberoende och rörelse. Prioritera de viktigaste hindren med belägg, åtgärd och omprov. Ange vad som inte kan avgöras från underlaget."
+      }
+    ]
+  },
+  {
+    "name": "Utveckling", "icon": "code",
+    "tasks": [
+      {
+        "id": "engine", "name": "Välj spelmotor", "guide": "teknik",
+        "lead": "Jämför relevanta tekniska lösningar mot vad spelet och teamet faktiskt behöver.",
+        "hint": "Beskriv målplattform, kamera, storlek, erfarenhet och hur spelet ska delas.",
+        "request": "Bedöm teknikvalet mot mina krav. Jämför relevanta alternativ utifrån samma kriterier, även vad det kostar att byta från en befintlig lösning. Ge en rekommendation och ett avgörande experiment. Gör ingen migrering."
+      },
+      {
+        "id": "prototype", "name": "Bygg en prototyp", "guide": "teknik",
+        "lead": "Gör den minsta spelbara versionen som kan pröva kärnan i en vald idé.",
+        "hint": "Vad ska spelaren göra? Ange gärna ett mål, styrning och vad vi ska kunna prova.",
+        "request": "Bygg en spelbar prototyp av den valda idén. Om ingen spelidé finns, be om den först. Behåll fokus på kärnhandlingen, tydlig respons och ett nytt försök. Leverera körbart resultat och startsteg. Kontrollera det du kan, redovisa testbevis och ge en konkret fråga för första speltestet."
+      },
+      {
+        "id": "feature", "name": "Lägg till en funktion", "guide": "produktion",
+        "lead": "Utveckla en avgränsad funktion och kontrollera att tidigare beteende finns kvar.",
+        "hint": "Vad ska bli möjligt och vad måste fortsätta fungera som förut?",
+        "request": "Implementera den efterfrågade funktionen i befintligt spel. Ange kort vad som ska bevaras, välj en avgränsad förändring och kontrollera nytt och tidigare beteende. Leverera ändringen med startsteg, testresultat och kvarstående osäkerhet."
+      },
+      {
+        "id": "bug", "name": "Återskapa och rätta fel", "guide": "test",
+        "lead": "Isolera ett fel, gör en riktad ändring och prova samma förlopp igen.",
+        "hint": "Hur framkallar du felet? Vad väntade du dig och vad hände i stället?",
+        "request": "Undersök och rätta det beskrivna felet när underlaget räcker. Börja med minsta reproduktion. Skilj observation från hypotes, pröva rättningen och kontrollera ett närliggande fall. Ange vad som fortfarande behöver verifieras."
+      },
+      {
+        "id": "review", "name": "Granska spelkoden", "guide": "teknik",
+        "lead": "Hitta risker i spelregler, prestanda, sparfiler och struktur.",
+        "hint": "Vilken del är viktigast att granska? Bifoga kod eller relevanta filer i chatten.",
+        "request": "Granska spelkoden utan att ändra den. Börja med konkreta fel och risker för spelaren. Ange plats, utlösande villkor, konsekvens och ett avslöjande test för varje fynd. Skilj verifierade problem från sådant som behöver mätas."
+      }
+    ]
+  },
+  {
+    "name": "Planering", "icon": "list",
+    "tasks": [
+      {
+        "id": "next", "name": "Hitta nästa steg", "guide": "produktion",
+        "lead": "Prioritera den enda uppgift som bäst för projektet framåt just nu.",
+        "hint": "Var står projektet? Finns något som blockerar eller som du vill lära dig?",
+        "request": "Bedöm nuläget och välj ett enda konkret nästa steg. Ange varför det kommer först, eventuellt beroende och hur vi märker att det är klart. Stanna vid rekommendationen."
+      },
+      {
+        "id": "milestone", "name": "Planera en milstolpe", "guide": "produktion",
+        "lead": "Bryt ned ett mål till spelbara delresultat med beroenden och tydliga kontroller.",
+        "hint": "Vad vill du kunna visa upp? Hur mycket tid och vilka resurser har du?",
+        "request": "Planera nästa spelbara milstolpe med en prioriterad arbetslista. Ge varje del ett synligt resultat, beroenden, acceptanskriterium och prov. Ange osäkerheter i eventuell tidsuppskattning och vad som får vänta."
+      },
+      {
+        "id": "cut", "name": "Minska omfattningen", "guide": "produktion",
+        "lead": "Hitta en mindre version som fortfarande ger spelaren den tänkta upplevelsen.",
+        "hint": "Vad är absolut viktigast att bevara? Vad begränsar projektet?",
+        "request": "Föreslå vad vi ska behålla, förenkla, senarelägga eller stryka. Förklara konsekvens, arbetsbesparing och beroenden. Rekommendera en sammanhängande version som bevarar kärnan. Ändra eller radera inget."
+      }
+    ]
+  },
+  {
+    "name": "Test och balans", "icon": "target",
+    "tasks": [
+      {
+        "id": "qa", "name": "Testa en version", "guide": "test",
+        "lead": "Kontrollera om spelet fungerar, med tydliga belägg för varje bedömning.",
+        "hint": "Vilken version, startmetod, plattform och vilka krav är viktigast?",
+        "request": "Testa den tillgängliga versionen mot överenskomna krav. Kontrollera start, huvudhandling, återgång, relevanta gränsfall och synligt resultat. Redovisa miljö, metod, förväntat och faktiskt utfall samt kvarvarande manuella prov. Ändra inte spelet."
+      },
+      {
+        "id": "playtest", "name": "Planera ett speltest", "guide": "test",
+        "lead": "Förbered neutrala uppgifter, observationer och frågor för riktiga spelare.",
+        "hint": "Vilken osäkerhet vill du undersöka och vilka ska prova spelet?",
+        "request": "Ge mig ett genomförbart upplägg för ett speltest med människor. Ange hypotes, urval, neutral introduktion, uppgifter, observationsmall, följdfrågor och ett beslutsvillkor. Lämna resultatdelen tom."
+      },
+      {
+        "id": "feedback", "name": "Tolka återkoppling", "guide": "test",
+        "lead": "Dela upp speltestets anteckningar i observationer, möjliga orsaker och åtgärder.",
+        "hint": "Klistra in anonymiserade anteckningar. Vilken version testades och av hur många?",
+        "request": "Analysera speltestet utifrån tillgängliga observationer. Skilj citat, beteenden och tolkningar åt. Redovisa hur starkt stödet är, prioritera ett problem och föreslå en avgränsad ändring med ett jämförbart omprov. Hitta inte på resultat."
+      },
+      {
+        "id": "balance", "name": "Balansera spelet", "guide": "design",
+        "lead": "Jämför strategier och hitta en mätbar justering av svårighet eller ekonomi.",
+        "hint": "Vilka värden gäller i dag? Vad upplevs som för lätt, svårt eller ensidigt?",
+        "request": "Granska balansen. Jämför flera strategier med samma förutsättningar och redovisa enheter och antaganden. Föreslå en ändring, önskad effekt och hur vi mäter den. Skilj beräkningar från verkliga speltest. Ändra inte spelet ännu."
+      }
+    ]
+  },
+  {
+    "name": "Leverans", "icon": "box",
+    "tasks": [
+      {
+        "id": "release", "name": "Granska en utgåva", "guide": "test",
+        "lead": "Bedöm om rätt version är redo för den tänkta publiken och plattformen.",
+        "hint": "Vilken utgåva gäller det? Vad har utlovats och vilka tester har genomförts?",
+        "request": "Granska utgåvan mot mål, plattform och krav. Bedöm paketets innehåll, verifiering, rättigheter, blockerande fel och möjlighet att backa. Ge ett tydligt beslut med belägg och kvarstående risker. Publicera ingenting."
+      },
+      {
+        "id": "package", "name": "Paketera lokalt", "guide": "test",
+        "lead": "Skapa en ren kopia för provspelning och kontrollera att den går att starta.",
+        "hint": "Vad ska paketet innehålla? Vilket system och vilken startmetod ska fungera?",
+        "request": "Skapa ett separat lokalt leveranspaket för angivet mål om filerna finns. Bevara källorna, kontrollera innehåll och prova start och huvudhandling ur en ren kopia. Ge startanvisning, teststatus och kända begränsningar. Publicera eller skicka inget."
+      },
+      {
+        "id": "notes", "name": "Skriv versionsnyheter", "guide": "test",
+        "lead": "Förklara vad som har ändrats för spelaren och vad som återstår.",
+        "hint": "Vilka versioner jämför vi? Vilka skillnader går att verifiera?",
+        "request": "Skriv korta versionsnyheter för spelarna utifrån belagda skillnader. Gruppera nya möjligheter, rättningar och kända problem. Ange vilken version som avses och skilj bekräftade ändringar från planer. Lämna ett utkast."
+      },
+      {
+        "id": "handoff", "name": "Lämna över projektet", "guide": "projektkort",
+        "lead": "Skapa ett komplett projektkort att ta med till nästa chatt eller utvecklingspass.",
+        "hint": "Vilka beslut, filer och faktiska resultat ska följa med?",
+        "request": "Sammanställ ett komplett uppdaterat projektkort i ett kopierbart Markdown-block enligt Spelstudions sju rubriker. Bevara beslut, skilj osäkra uppgifter från verifierade och ange exakt nästa steg. Beskriv separat vilka spelfiler som också behöver följa med."
+      }
+    ]
+  }
+]

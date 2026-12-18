@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spelstudion"
+  short_description: "Utveckla spel från idé till testad version"
+  default_prompt: "Använd $game-studio för att hitta nästa steg i mitt spelprojekt."

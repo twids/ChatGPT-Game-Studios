@@ -1,0 +1,9 @@
+.checks/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# The upstream template ignores archives. These two are the studio downloads.
+!/Spelstudion.zip
+!/game-studio.zip

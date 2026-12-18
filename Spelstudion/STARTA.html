@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Spelstudion · Arbetsbord</title>
+  <style>:root {
+  --bg:#f4f4f8; --paper:#fff; --ink:#191932; --muted:#62637b; --line:#dddee9;
+  --accent:#5342ed; --hover:#3d2dbd; --soft:#efedff; --ring:#7469ec;
+  font:16px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+  color:var(--ink); background:var(--bg); font-synthesis:none;
+}
+* {box-sizing:border-box}
+body,h1,h2,p {margin:0}
+body {min-height:100vh; display:flex; flex-direction:column}
+[hidden] {display:none!important}
+a {color:var(--accent); text-decoration:none; font-weight:600}
+a:hover {color:var(--hover); text-decoration:underline}
+button,select,input,textarea {font:inherit; color:inherit}
+button,select {cursor:pointer}
+button {border:0; background:none; padding:0; text-align:inherit}
+button:disabled {opacity:.5; cursor:default}
+button,a {touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+:focus-visible {outline:3px solid var(--ring); outline-offset:3px}
+h1:focus {outline:0}
+svg {display:block; flex:none}
+i[data-icon] {display:inline-flex; align-items:center; justify-content:center; vertical-align:middle; flex:none}
+i svg {width:19px; height:19px}
+.sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+.wrap {width:min(1192px, calc(100% - 88px)); margin-inline:auto}
+.top {background:var(--paper); border-bottom:1px solid var(--line)}
+.bar,.brand,nav,nav a,.local,.shelf-head,.label-row,.actions,.destination,.project-toolbar,.row,.end-row,.card-footer,.dialog-header,footer,footer a {display:flex; align-items:center}
+.bar {height:80px; display:grid; grid-template-columns:1fr auto 1fr; gap:20px}
+.brand {gap:11px; font-size:1.38rem; font-weight:750; letter-spacing:-.05em; color:var(--ink); justify-self:start}
+.brand:hover {color:var(--ink); text-decoration:none}
+nav {gap:6px; height:100%}
+nav a {gap:9px; padding:10px 17px; font-size:.94rem; font-weight:600; color:var(--muted); border-radius:12px}
+nav a:hover,nav a[aria-current] {background:var(--soft); color:#4836da; text-decoration:none}
+#card-dot {width:7px; height:7px; border-radius:50%; background:var(--accent)}
+.local {justify-self:end; gap:9px; color:var(--muted); font-size:.84rem; font-weight:500}
+.local span {width:8px; height:8px; border-radius:50%; background:#26a383; box-shadow:0 0 0 4px #e4f6ef}
+main {flex:1}
+.view {margin:36px 0 28px}
+.desk {display:grid; grid-template-columns:minmax(265px, .39fr) minmax(0, 1fr); align-items:start; gap:26px}
+.card {background:var(--paper); border:1px solid var(--line); border-radius:22px; box-shadow:0 4px 10px #18143304,0 1px 3px #18143304}
+.library {padding:22px 18px 16px}
+.shelf-head,.label-row,.dialog-header,footer {justify-content:space-between}
+.shelf-head {margin:0 5px 16px}
+h2 {font-size:1.16rem; line-height:1.3; letter-spacing:-.03em; font-weight:700}
+.count {border-radius:8px; padding:2px 9px; font-size:.83rem; font-weight:650; color:var(--muted); background:#f3f3f8}
+.search {display:flex; align-items:center; position:relative; margin-bottom:13px}
+.search i,.destination i {position:absolute; left:13px; color:var(--muted); pointer-events:none}
+.search #search {padding:10px 12px 10px 41px; font-size:.92rem; font-weight:400; background-color:#f9f9fc}
+#no-result {font-size:.92rem; color:var(--muted); padding:12px 9px}
+.group {border-bottom:1px solid #eaeaf0; padding:5px 0}
+.group:last-child {border-bottom:none}
+.group-head,.task {width:100%; display:flex; align-items:center; gap:12px; line-height:1.3; border-radius:10px}
+.group-head {font-size:.95rem; padding:13px 10px; font-weight:650}
+.group-head i:first-child {color:#60607c}
+.group-head i:last-child {margin-left:auto; color:#808197}
+.group-head i:last-child svg {width:17px}
+.group-head[aria-expanded="true"] i:last-child {transform:rotate(180deg)}
+.group-head.active i:first-child {color:var(--accent)}
+.group-head:hover,.task:hover,.ghost:hover,.icon-button:hover {background:#f6f6fb; text-decoration:none}
+.tasks {padding-bottom:6px}
+.task {padding:10px 8px 10px 41px; color:#52546d; font-size:.92rem; justify-content:space-between}
+.task[aria-pressed="true"] {background:var(--soft); color:#4733d1; font-weight:650}
+.task i {opacity:0}
+.task[aria-pressed="true"] i {opacity:1}
+.task i svg {width:17px; height:17px}
+.work {min-width:0}
+.composer {overflow:hidden}
+.hero {padding:34px 36px; position:relative; isolation:isolate; display:flex; align-items:center; min-height:200px; background:#e9e6ff}
+.hero::before {content:""; position:absolute; inset:0; z-index:-1; background-image:radial-gradient(#9d94de 1px,transparent 1.3px); background-size:16px 16px; mask-image:linear-gradient(100deg,transparent 48%,#0007 90%)}
+.hero-copy {position:relative; width:63%; z-index:1}
+.eyebrow {color:#513bd0; font-size:.74rem; font-weight:750; letter-spacing:.13em; text-transform:uppercase; display:flex; align-items:center; gap:9px; margin-bottom:10px}
+.eyebrow:before {content:""; display:block; height:3px; width:20px; border-radius:2px; background:currentColor}
+h1 {font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; font-size:clamp(2rem,3.2vw,2.64rem); font-weight:750; letter-spacing:-.05em; line-height:1.1; text-wrap:balance}
+.hero p:last-child {color:#454363; font-size:1rem; line-height:1.48; margin-top:12px; max-width:32em; text-wrap:pretty}
+.illustration {position:absolute; right:1.6%; top:50%; transform:translateY(-50%); width:35.5%; max-height:89%; overflow:visible}
+.form-area {padding:28px 36px 30px}
+label,.label-row {display:block; font-size:.93rem; font-weight:650}
+.label-row {display:flex; margin-bottom:9px}
+small,.small {font-size:.84rem; color:var(--muted); font-weight:400}
+textarea,input:not([type=checkbox]),select {display:block; width:100%; min-width:0; padding:11px 14px; border:1px solid #cecfdc; background-color:#fff; border-radius:11px; font-size:.95rem; font-weight:400; line-height:1.46}
+textarea {resize:vertical; min-height:92px; padding:14px 16px}
+textarea::placeholder,input::placeholder {color:#74758b; opacity:1}
+textarea:hover,input:not([type=checkbox]):hover,select:hover {border-color:#9c9eb8}
+textarea:focus,input:not([type=checkbox]):focus,select:focus {outline:none; border-color:var(--accent); box-shadow:0 0 0 3px #5342ed1e}
+.duo {display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:21px 0 17px}
+.duo label {min-width:0}
+select {appearance:none; padding-right:34px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 8l5 5 5-5' stroke='%23585a77' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 13px center no-repeat; text-overflow:ellipsis}
+.duo select,#other-engine {margin-top:7px}
+#other-engine-wrap {margin-bottom:14px}
+.attach {margin:0 0 23px}
+.attach div,.attach label,.attach a {display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+.attach div {gap:10px; min-height:28px}
+.attach a {font-size:.91rem}
+#empty-card small {border-left:1px solid var(--line); padding-left:11px}
+#empty-card i {background:var(--soft); border-radius:6px; padding:2px}
+#empty-card svg {height:16px; width:16px}
+#filled-card {justify-content:space-between}
+input[type=checkbox] {margin:0; accent-color:var(--accent); width:18px; height:18px; cursor:pointer}
+.actions {gap:12px; padding-top:23px; border-top:1px solid var(--line); flex-wrap:wrap}
+.destination {position:relative; margin-right:auto; min-width:0}
+.destination i {left:0}
+.destination select {padding:11px 26px 11px 27px; background-position:right 3px center; border:0; font-size:.88rem; font-weight:600}
+.primary,.secondary,.ghost,.icon-button {font-weight:650; font-size:.92rem; line-height:1.3; border-radius:11px; display:inline-flex; align-items:center; justify-content:center; text-align:center; gap:9px; padding:13px 17px; min-height:47px; text-decoration:none; border:1px solid transparent}
+.primary {background:var(--accent); color:#fff; padding-inline:21px; box-shadow:0 2px 3px #3726ac1c}
+.primary:hover:not(:disabled) {background:var(--hover); color:#fff; text-decoration:none}
+.secondary {color:var(--ink); background:white; border-color:#d4d4e2}
+.secondary:hover:not(:disabled) {border-color:#a6a6c2; background:#f8f8fc; color:var(--ink); text-decoration:none}
+.ghost {color:var(--accent)}
+.icon-button {border-radius:50%; min-height:36px; width:36px; padding:0}
+#open-tasks {display:none}
+.note {display:flex; align-items:flex-start; gap:10px; color:var(--muted); font-size:.88rem; margin:17px 5px 0}
+.note i {margin-top:2px}
+.note svg {height:17px; width:17px}
+.narrow {width:min(840px,100%); margin-inline:auto}
+.intro {margin:6px 0 25px}
+.intro p:last-child,.guide p,.guide li,.dialog-body>p {font-size:1rem; color:#54556f; line-height:1.6}
+.intro p:last-child,.guide p {margin-top:12px}
+.guide {display:flex; align-items:flex-start; padding:28px; gap:20px; margin-bottom:17px}
+.guide h2 {font-size:1.27rem; margin:5px 0 10px}
+.guide-index {background:var(--soft); color:#513bd0; font-size:.88rem; font-weight:700; display:grid; place-items:center; width:37px; height:37px; border-radius:10px; flex:none}
+.guide ol {padding-left:22px; margin:5px 0}
+.guide li+li {margin-top:8px}
+.guide b {font-weight:650; color:var(--ink)}
+code {font-size:.9em; color:var(--ink); font-family:Consolas,monospace; overflow-wrap:anywhere}
+.guide .row,.guide>div>.secondary,.guide>div>.primary {margin-top:20px}
+.guide .source {font-size:.86rem; display:flex; gap:14px; flex-wrap:wrap}
+.source svg {width:15px; height:15px}
+.project {padding:27px 32px}
+.row,.project-toolbar,.card-footer,.end-row {flex-wrap:wrap; gap:10px}
+.project-toolbar {border-bottom:1px solid var(--line); padding-bottom:22px}
+.project-toolbar .ghost {margin-left:auto}
+#fields {display:grid; gap:20px; padding:25px 0}
+#fields label {font-size:1rem}
+#fields textarea {margin-top:8px; min-height:82px}
+#fields small {display:block; font-size:.9rem; margin-top:5px}
+.card-footer {border-top:1px solid var(--line); padding-top:20px}
+.card-footer .ghost {margin-right:auto}
+footer {padding:20px 0 27px; border-top:1px solid var(--line); font-size:.84rem; color:var(--muted); font-weight:600}
+footer a {color:var(--muted); gap:8px}
+footer i svg {width:16px}
+.version {font-weight:400; padding-left:5px}
+dialog {width:min(690px,calc(100% - 32px)); max-height:92dvh; padding:0; border:1px solid var(--line); border-radius:20px; box-shadow:0 20px 80px #1c1c3533; color:var(--ink)}
+dialog::backdrop {background:#12102d77}
+.dialog-body {padding:26px}
+.dialog-body>p {margin:10px 0 17px; font-size:.94rem}
+#dialog-text {font: .9rem/1.55 Consolas,monospace; max-height:50dvh}
+#dialog-error {color:#ae204b}
+.end-row {justify-content:flex-end; margin-top:18px}
+#notice {position:fixed; pointer-events:none; z-index:5; left:50%; transform:translateX(-50%); bottom:24px; width:max-content; max-width:calc(100% - 32px); padding:14px 22px; background:var(--ink); color:#fff; border-radius:13px; text-align:center; font-size:.95rem; box-shadow:0 8px 24px #19193229}
+#notice:empty {display:none}
+@media(min-width:1001px) and (max-height:820px) {
+  .bar {height:68px}
+  .view {margin-block:24px 20px}
+  .hero {padding-block:26px; min-height:173px}
+  .form-area {padding-block:23px}
+  #notes {height:108px}
+  .library {padding-block:18px 12px}
+  .group {padding-block:3px}
+  .group-head {padding-block:11px}
+  .task {padding-block:9px}
+  .duo {margin-block:16px 13px}
+  .attach {margin-bottom:17px}
+  .actions {padding-top:18px}
+}
+@media(max-width:1120px) {
+  .wrap {width:calc(100% - 52px)}
+  .desk {gap:18px; grid-template-columns:265px minmax(0,1fr)}
+  .hero,.form-area {padding-inline:25px}
+  .hero-copy {width:66%}
+  .illustration {width:33%}
+  .library {padding-inline:12px}
+  .actions {gap:8px}
+  .actions button {padding-inline:13px}
+  .local {font-size:.79rem}
+}
+@media(max-width:960px) {
+  .bar {grid-template-columns:1fr auto}
+  .local {display:none}
+  .wrap {width:calc(100% - 36px)}
+  .desk {grid-template-columns:228px minmax(0,1fr); gap:16px}
+  .view {margin-block:24px}
+  .group-head {gap:7px; padding-inline:6px}
+  .task {padding-left:29px}
+  .hero-copy {width:70%}
+  .illustration {width:31%; right:0}
+  .hero {min-height:172px; padding-block:25px}
+  .hero p:last-child {font-size:.94rem}
+  .duo {gap:12px}
+  .destination {width:100%}
+  .destination select {width:100%; padding-left:34px; border:1px solid #cecfdc; background-position:right 12px center}
+  .destination i {left:10px}
+  .actions button {flex:1; margin-top:5px}
+  #copy {flex:1.5}
+  .task,.group-head {font-size:.88rem}
+}
+@media(max-width:760px) {
+  .bar {height:auto; grid-template-columns:auto auto; gap:10px; padding:14px 0 10px}
+  .brand {font-size:1.2rem; gap:8px}
+  .brand svg {width:34px; height:34px}
+  .local {display:flex; grid-area:1/2}
+  nav {grid-column:1/-1; justify-content:space-between; gap:3px}
+  nav a {justify-content:center; padding:10px 8px; font-size:.88rem; flex:1 0 auto; gap:6px; white-space:nowrap}
+  nav a svg {height:17px; width:17px}
+  .wrap {width:calc(100% - 30px)}
+  .card {border-radius:17px}
+  .desk {display:flex; flex-direction:column; gap:12px}
+  .view {margin-block:16px 22px}
+  .library,.work {width:100%}
+  .work {display:contents}
+  #open-tasks {display:flex; order:-2; justify-content:flex-start; width:100%; gap:10px}
+  #open-tasks i:last-child {margin-left:auto}
+  #open-tasks[aria-expanded=true] i:last-child {transform:rotate(180deg)}
+  .library {display:none; order:-1; padding:17px; max-height:65dvh; overflow-y:auto}
+  .library.open {display:block}
+  .group-head,.task {font-size:.97rem; min-height:44px}
+  .group-head {gap:12px}
+  .task {padding-left:38px}
+  .composer {width:100%}
+  .hero {padding:24px 21px; min-height:160px}
+  .form-area,.project,.guide,.dialog-body {padding:21px}
+  .duo {margin:16px 0}
+  .attach {margin-bottom:15px}
+  .actions {padding-top:17px}
+  input,textarea,select,.destination select,input:not([type=checkbox]) {font-size:1rem}
+  .note {margin:6px 2px; font-size:.86rem}
+  .project+.note {margin-top:15px}
+  .project-toolbar .ghost {margin-left:0}
+  .intro {margin:24px 4px 19px}
+  .guide {gap:12px}
+  .guide>div:last-child {min-width:0}
+  .guide h2 {font-size:1.15rem}
+  .guide-index {width:31px; height:31px}
+  .guide p,.guide li {font-size:.95rem}
+  footer {font-size:.8rem}
+}
+@media(max-width:540px) {
+  .wrap {width:calc(100% - 24px)}
+  nav a {padding:10px 5px; font-size:.81rem; gap:5px}
+  .hero {padding:21px 18px; min-height:auto}
+  .hero-copy {width:100%}
+  .hero h1 {font-size:1.85rem; width:72%; overflow-wrap:anywhere}
+  .hero p:last-child {margin-top:16px; font-size:.94rem; max-width:none}
+  .eyebrow {font-size:.68rem; margin-bottom:8px}
+  .illustration {top:5px; transform:none; right:7px; width:27%; max-height:72px}
+  .form-area,.project,.guide,.dialog-body {padding:18px}
+  .duo {grid-template-columns:1fr; gap:13px}
+  #notes {height:110px}
+  #empty-card small {display:none}
+  .actions button {padding-inline:9px; gap:6px; font-size:.875rem}
+  .actions button i svg {width:16px}
+  .guide {display:block}
+  .guide-index {margin-bottom:12px}
+  .project-toolbar button,.card-footer button,.guide .row button {flex:auto}
+  .project-toolbar .ghost {margin:0}
+  .card-footer .ghost {order:1}
+  .guide .source {gap:8px}
+  footer a {font-size:.79rem}
+  #filled-card a {display:inline-flex; padding-block:4px}
+}
+@media(max-width:390px) {
+  nav i[data-icon],nav #card-dot {display:none}
+  .actions button i[data-icon] {display:none}
+  .hero h1 {font-size:1.65rem; width:73%}
+  .destination select {font-size:.9rem}
+  .illustration {width:25%}
+  .form-area,.project,.guide {padding:15px}
+  #filled-card {gap:6px}
+  footer {gap:12px}
+}</style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#arbetsbord">
+        <svg width="40" height="40" viewBox="0 0 42 42" aria-hidden="true">
+          <rect x="1" y="1" width="40" height="40" rx="12" fill="#5342ed"/>
+          <path fill="#fff" d="M11 11h20v5H16v3h15v12H11v-5h15v-3H11z"/>
+          <path fill="#d7ff70" d="M29 5h4v3h3v4h-3v3h-4v-3h-3V8h3z"/>
+        </svg>
+        Spelstudion
+      </a>
+      <nav aria-label="Huvudmeny">
+        <a href="#arbetsbord"><i data-icon="grid"></i>Arbetsbord</a>
+        <a href="#projektkort"><i data-icon="file"></i>Projektkort<span id="card-dot" hidden></span></a>
+        <a href="#guide"><i data-icon="book"></i>Kom igång</a>
+      </nav>
+      <span class="local"><span></span>Körs lokalt</span>
+    </div>
+  </header>
+  <noscript>Startsidan behöver JavaScript. Utan JavaScript kan du använda textfilerna i mappen ChatGPT.</noscript>
+  <main class="wrap">
+    <section id="arbetsbord" class="view desk" aria-label="Arbetsbord">
+      <aside class="library card" id="library">
+        <div class="shelf-head">
+          <h2>Välj uppdrag</h2>
+          <span id="task-count" class="count"></span>
+        </div>
+        <label class="search"><i data-icon="search"></i><input id="search" type="search" placeholder="Sök uppdrag" aria-label="Sök uppdrag"></label>
+        <div id="task-list"></div>
+        <p id="no-result" hidden>Inga träffar. Prova ett annat sökord.</p>
+      </aside>
+      <div class="work">
+        <button id="open-tasks" class="secondary wide" aria-controls="library" aria-expanded="false"><i data-icon="list"></i>Välj uppdrag<i data-icon="down"></i></button>
+        <article class="card composer">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow" id="group-label"></p>
+              <h1 id="task-name" tabindex="-1"></h1>
+              <p id="task-lead"></p>
+            </div>
+            <svg class="illustration" viewBox="0 0 310 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <path id="shape" d="M66 74C73 52 90 44 115 49C142 55 166 55 193 49C217 44 236 55 242 76L263 147C272 180 246 192 226 172L198 142C192 135 187 133 176 133H133C123 133 116 135 110 142L81 172C60 193 34 179 44 146Z"/>
+    <path id="spark" d="M0 -15Q2 -2 14 0Q2 2 0 15Q-2 2 -14 0Q-2 -2 0 -15Z"/>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#14152f" opacity=".4"/></pattern>
+  </defs>
+  <g stroke="#191932" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-13 155 108)">
+      <path d="M155 66V34C155 10 183 8 197 21S228 34 236 16L246 -15" stroke-width="8" fill="none"/>
+      <path d="M155 66V34C155 10 183 8 197 21S228 34 236 16L246 -15" stroke-width="2.6" stroke="#8476ff" fill="none"/>
+      <use href="#shape" transform="translate(2 14)" fill="#bcb6fb" stroke="none"/>
+      <path d="M81 63L82 49Q84 39 108 41L119 55M192 57L199 42Q226 38 228 54V64" fill="#6957ec" stroke-width="3.6"/>
+      <rect x="144" y="39" width="21" height="27" rx="5" fill="#7063ed" stroke-width="3.5"/>
+      <use href="#shape" transform="translate(0 6)" fill="#272648" stroke-width="4"/>
+      <use href="#shape" transform="translate(0 2)" fill="#7564f2" stroke-width="4"/>
+      <use href="#shape" transform="translate(0 -7)" fill="#fffdf5" stroke-width="4"/>
+      <path d="M57 124L51 150Q50 171 70 164L95 140Q66 142 57 124ZM249 124L257 150Q258 172 239 164L213 139Q239 142 249 124Z" fill="url(#dots)" stroke="none"/>
+      <circle cx="100" cy="85" r="32" fill="#e1def9" stroke-width="2.6"/>
+      <path d="M92 65H108V78H121V94H108V107H92V94H79V78H92Z" stroke-width="3.1" fill="#3c3a63"/>
+      <path d="M80 89H96V102H106M105 90H120" fill="none" stroke-width="2"/>
+      <path d="M96 69H104M83 82H92" fill="none" stroke="#9390b5" stroke-width="2.2"/>
+      <g fill="#191932" stroke-width="2.8">
+        <circle cx="208" cy="69" r="10.4"/><circle cx="190" cy="87" r="10.4"/><circle cx="226" cy="87" r="10.4"/><circle cx="208" cy="105" r="10.4"/>
+        <circle cx="208" cy="66" r="10.4" fill="#ff9776"/><circle cx="190" cy="84" r="10.4" fill="#ffcf55"/><circle cx="226" cy="84" r="10.4" fill="#806af5"/><circle cx="208" cy="102" r="10.4" fill="#cbf967"/>
+      </g>
+      <g stroke="#fff" stroke-width="2.5"><path d="M203 64l3 -3M185 82l3 -3M221 82l3 -3M203 100l3 -3"/></g>
+      <rect x="138" y="101" width="14" height="6" rx="3" fill="#5c597b" stroke-width="2.3" transform="rotate(-19 145 104)"/>
+      <rect x="157" y="101" width="14" height="6" rx="3" fill="#5c597b" stroke-width="2.3" transform="rotate(-19 164 104)"/>
+      <path d="M148 68H161V78H148Z" fill="#bbf557" stroke-width="2.6"/>
+      <path d="M130 121Q131 111 122 108M178 121Q176 111 184 108" fill="none" stroke-width="2.2"/>
+    </g>
+    <use href="#spark" transform="translate(44 62) scale(1.05)" fill="#d6ff72" stroke-width="2.4"/>
+    <use href="#spark" transform="translate(289 111) scale(.8)" fill="#fffdf5" stroke-width="3"/>
+    <path d="M261 39v-9h9v9h9v9h-9v9h-9v-9h-9v-9z" fill="#ff9875" stroke-width="2.6"/>
+    <path d="M41 113l-10 -5M36 124H23M93 35l-7 -9M103 32l-1 -13" stroke-width="3.2" fill="none"/>
+    <path d="M166 168l7 7-7 7-7-7z" fill="#8a7bff" stroke-width="2.3"/>
+  </g>
+</svg>
+          </div>
+          <div class="form-area">
+            <div class="label-row"><label for="notes">Vad ska studion veta?</label><small>Valfritt</small></div>
+            <textarea id="notes" rows="4" spellcheck="true"></textarea>
+            <div class="duo">
+              <label>Spelmotor
+                <select id="engine">
+                  <option value="">Öppet eller befintligt val</option>
+                  <option>Webb</option><option>Godot</option><option>Unity</option><option>Unreal Engine</option>
+                  <option value="other">Annan motor</option>
+                </select>
+              </label>
+              <label>Arbetssätt
+                <select id="depth">
+                  <option value="">Anpassa till uppgiften</option>
+                  <option value="quick">Snabbt</option>
+                  <option value="normal">Standard</option>
+                  <option value="deep">Fördjupat</option>
+                </select>
+              </label>
+            </div>
+            <label id="other-engine-wrap" hidden>Vald motor eller version<input type="text" id="other-engine" autocomplete="off"></label>
+            <div class="attach">
+              <div id="empty-card"><a href="#projektkort"><i data-icon="plus"></i>Lägg till projektkort</a><small>För ett pågående spel</small></div>
+              <div id="filled-card" hidden><label><input type="checkbox" id="include-card"> Ta med projektkortet</label><a href="#projektkort">Granska kortet</a></div>
+            </div>
+            <div class="actions">
+              <label class="destination"><span class="sr">Mottagare</span><i data-icon="chat"></i>
+                <select id="mode">
+                  <option value="chat">Vanlig ChatGPT-chatt</option>
+                  <option value="project">Projekt med studion</option>
+                  <option value="skill">Codex med studion</option>
+                </select>
+              </label>
+              <button id="preview" class="secondary"><i data-icon="eye"></i>Visa text</button>
+              <button id="copy" class="primary"><i data-icon="copy"></i>Kopiera uppdrag</button>
+            </div>
+          </div>
+        </article>
+        <div id="mode-note" class="note"><i data-icon="info"></i><span id="mode-help"></span></div>
+      </div>
+    </section>
+    <section id="projektkort" class="view narrow" aria-labelledby="project-title" hidden>
+      <div class="intro">
+        <p class="eyebrow">Mellan arbetspass</p>
+        <h1 id="project-title" tabindex="-1">Projektkort</h1>
+        <p>Samla läget för ett spel. Läs in ett kort från ChatGPT eller fyll i det du vet. Spara en egen fil per spel och bifoga själva spelfilerna separat när de behövs.</p>
+      </div>
+      <div class="card project">
+        <div class="project-toolbar">
+          <button class="secondary" id="read-card"><i data-icon="upload"></i>Öppna fil</button>
+          <input type="file" id="file" hidden accept=".txt,.md,text/plain,text/markdown">
+          <button class="secondary" id="paste-card"><i data-icon="file"></i>Klistra in kort</button>
+          <button class="ghost" id="empty-fields"><i data-icon="plus"></i>Nytt kort</button>
+        </div>
+        <div id="fields"></div>
+        <div class="card-footer">
+          <button id="use-card" class="ghost"><i data-icon="back"></i>Till arbetsbordet</button>
+          <button class="secondary" id="copy-card"><i data-icon="copy"></i>Kopiera kort</button>
+          <button class="primary" id="save-card"><i data-icon="download"></i>Spara PROJEKT.md</button>
+        </div>
+      </div>
+      <p class="note"><i data-icon="info"></i>Kortet finns bara i den här fliken tills du sparar det. När du byter spel, spara först och läs sedan in det andra spelets kort.</p>
+    </section>
+    <section id="guide" class="view narrow" aria-labelledby="guide-title" hidden>
+      <div class="intro">
+        <p class="eyebrow">Snabbguide</p>
+        <h1 id="guide-title" tabindex="-1">Kom igång</h1>
+        <p>Spelstudion förbereder uppdrag som du själv klistrar in i ChatGPT eller Codex. Allt på den här sidan körs lokalt. Inget skickas automatiskt.</p>
+      </div>
+      <article class="card guide">
+        <div class="guide-index">01</div>
+        <div><h2>Prova i en vanlig chatt</h2>
+          <p>Välj ett uppdrag på arbetsbordet och behåll <b>Vanlig ChatGPT-chatt</b>. Klicka på <b>Kopiera uppdrag</b> och klistra in texten i ChatGPT. Grundinstruktionen och stödet för uppgiften följer med.</p>
+          <p>Du kan också bifoga <b>Studiohandbok.txt</b> i chatten och skriva <b>”Använd Studiohandbok.txt. Starta studion.”</b></p>
+          <div class="row"><a class="primary" href="#arbetsbord"><i data-icon="grid"></i>Öppna arbetsbordet</a><button id="get-chat-book" class="secondary"><i data-icon="download"></i>Studiohandbok.txt</button></div>
+        </div>
+      </article>
+      <article class="card guide">
+        <div class="guide-index">02</div>
+        <div><h2>Återanvänd i ett ChatGPT-projekt</h2>
+          <ol>
+            <li>Skapa ett projekt i ChatGPT, gärna ett per spel. Öppna <b>Projektinställningar</b> i menyn med tre punkter.</li>
+            <li>Klistra in projektinstruktionen i fältet för instruktioner. Behåll även egna regler som du vill ska gälla.</li>
+            <li>Lägg till <b>Studiohandbok.txt</b> som projektkälla. Skriv sedan <b>Starta studion</b> i projektet eller välj <b>Projekt med studion</b> på arbetsbordet.</li>
+          </ol>
+          <div class="row"><button id="copy-instructions" class="primary"><i data-icon="copy"></i>Kopiera instruktionen</button><button id="get-handbook" class="secondary"><i data-icon="download"></i>Studiohandbok.txt</button></div>
+          <p class="source"><a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI om projekt <i data-icon="external"></i></a></p>
+        </div>
+      </article>
+      <article class="card guide">
+        <div class="guide-index">03</div>
+        <div><h2>Använd som färdighet</h2>
+          <p><b>ChatGPT.</b> Om ditt konto har uppladdning under Plugins → Skills → Add kan du prova att lägga till game-studio.zip där. Du kan också använda projektmetoden ovan. Tillgången varierar mellan konton.</p>
+          <p><b>Codex.</b> Öppna den uppackade studiomappen eller lägg mappen <code>game-studio</code> från färdighetsfilen i <code>.agents/skills/</code> i ett befintligt projekt. Bevara befintliga instruktioner. Välj <code>$game-studio</code> när den visas.</p>
+          <button id="get-skill" class="secondary"><i data-icon="download"></i>game-studio.zip</button>
+          <p class="source"><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt" target="_blank" rel="noopener noreferrer">Skills i ChatGPT <i data-icon="external"></i></a> <a href="https://learn.chatgpt.com/docs/build-skills" target="_blank" rel="noopener noreferrer">Färdigheter i Codex <i data-icon="external"></i></a></p>
+        </div>
+      </article>
+      <article class="card guide">
+        <div class="guide-index"><i data-icon="file"></i></div>
+        <div><h2>Fortsätt i en ny chatt</h2>
+          <p>Be om uppdraget <b>Lämna över projektet</b>. Klistra in svaret under Projektkort och spara det som <code>PROJEKT.md</code>. Öppna kortet igen när du vill fortsätta. Kontrollera alltid vad som följer med i uppdraget innan du delar det.</p>
+          <a href="#projektkort" class="secondary"><i data-icon="file"></i>Öppna projektkort</a>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap"><span>Spelstudion <span class="version">1.0</span></span><a id="foot-guide" href="#guide">Så använder du studion <i data-icon="arrow"></i></a></footer>
+  <dialog id="dialog" aria-labelledby="dialog-name">
+    <div class="dialog-body">
+      <div class="dialog-header"><h2 id="dialog-name"></h2><button class="icon-button" id="close" aria-label="Stäng"><i data-icon="close"></i></button></div>
+      <p id="dialog-hint"></p>
+      <textarea id="dialog-text" rows="13" spellcheck="false" aria-labelledby="dialog-name"></textarea>
+      <p id="dialog-error" role="alert" hidden></p>
+      <div class="end-row"><button id="cancel" class="secondary">Avbryt</button><button id="confirm" class="primary"></button></div>
+    </div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script type="application/json" id="studio-data">{"groups":[{"name":"Komma igång","icon":"compass","tasks":[{"id":"start","name":"Starta studion","guide":"","lead":"Berätta var du är i processen, eller lämna fältet tomt så frågar studion vad du vill göra.","hint":"Skriv fritt om dina mål, erfarenheter eller önskemål …","request":"Starta studion. Om inget underlag finns, fråga om jag vill utforska spelidéer, utgå från en egen idé eller fortsätta ett befintligt projekt. Om du redan har sammanhang, föreslå ett lämpligt första steg utifrån det. Vänta med att bygga."},{"id":"ideas","name":"Utforska spelidéer","guide":"ide","lead":"Få tre tydligt olika riktningar och ett sätt att prova varje idé i liten skala.","hint":"Vilken känsla vill du skapa? Har du en målgrupp, genre eller tidsram?","request":"Ge mig tre originella spelidéer med olika beslut för spelaren. Beskriv handling, lockelse, största risk och ett billigt första prov för varje idé. Rekommendera en utifrån mina ramar och låt mig välja. Ingen kod ännu."},{"id":"brief","name":"Skriv en spelbrief","guide":"ide","lead":"Samla spelarens mål, den första minuten och gränsen för en första version på en sida.","hint":"Beskriv din idé. Vad ska spelaren få uppleva och vad är redan bestämt?","request":"Gör en kort spelbrief. Bevara mina egna formuleringar för kärnan, skilj beslut från förslag och ge testbara kriterier för första versionen. Markera vad som kan vänta. Håll dig till design."},{"id":"adopt","name":"Ta över ett projekt","guide":"teknik","lead":"Kartlägg ett befintligt spel och identifiera en första säker ändring.","hint":"Vad finns redan och vilka filer kan du dela i chatten?","request":"Inventera befintligt spel utan att ändra det. Kontrollera tillgängligt underlag, version, startväg och testläge. Beskriv vilka delar som hänger ihop, eventuella luckor och rekommenderad första åtgärd. Be bara om filer som behövs."}]},{"name":"Speldesign","icon":"shapes","tasks":[{"id":"rules","name":"Utforma spelregler","guide":"design","lead":"Beskriv hur ett system ska bete sig, även när spelaren gör något oväntat.","hint":"Vilken mekanik vill du utveckla? Vilket beslut ska den göra intressant?","request":"Utforma det valda spelsystemet. Visa villkor, tillstånd, handlingar, resultat, återkoppling och gränsfall i en liten tabell. Föreslå justerbara värden med enheter och ett test som kan avslöja en dålig strategi eller obalans."},{"id":"level","name":"Planera en bana","guide":"design","lead":"Forma ett flöde där spelaren upptäcker, övar och använder en förmåga.","hint":"Beskriv mekaniken, miljön, svårighetsgraden och spelarens förkunskaper.","request":"Planera en bana eller spelbar sekvens. Rita en enkel textkarta, beskriv avsikten med varje del, vägval och återhämtning. Kontrollera att nycklar, lås och omstarter inte skapar oavsiktliga återvändsgränder."},{"id":"story","name":"Berättelse och dialog","guide":"design","lead":"Knyt en scen till spelarens val och visa vad spelet behöver komma ihåg.","hint":"Vilka personer, tidigare beslut, teman eller händelser är viktiga?","request":"Utveckla en avgränsad scen utifrån befintliga fakta. Beskriv spelarens roll, val och konsekvenser, ange vilka tillstånd som läses och sparas och skriv ett kort dialogprov på spelets språk. Kontrollera vad som händer vid omspel."},{"id":"art","name":"Bild och ljud","guide":"design","lead":"Ta fram en sammanhållen riktning och en prioriterad lista över resurser.","hint":"Vilken stämning, kamera och teknik vill du arbeta med?","request":"Ta fram bild- och ljudriktning för en representativ spelsituation. Ange form, färg, kamera, rörelse, ljudsignaler och vad som behöver synas tydligast. Prioritera en liten tillgångslista med specifikationer och kontroll av användningsrätt."},{"id":"ux","name":"Granska gränssnittet","guide":"design","lead":"Kontrollera läsbarhet, navigering, återkoppling och tillgänglighet.","hint":"Beskriv skärmen eller bifoga en bild i chatten. Vilka enheter och styrsätt gäller?","request":"Granska hur spelaren hittar, förstår och använder gränssnittet. Bedöm fokus, läsbarhet, styrning, felhantering, färgberoende och rörelse. Prioritera de viktigaste hindren med belägg, åtgärd och omprov. Ange vad som inte kan avgöras från underlaget."}]},{"name":"Utveckling","icon":"code","tasks":[{"id":"engine","name":"Välj spelmotor","guide":"teknik","lead":"Jämför relevanta tekniska lösningar mot vad spelet och teamet faktiskt behöver.","hint":"Beskriv målplattform, kamera, storlek, erfarenhet och hur spelet ska delas.","request":"Bedöm teknikvalet mot mina krav. Jämför relevanta alternativ utifrån samma kriterier, även vad det kostar att byta från en befintlig lösning. Ge en rekommendation och ett avgörande experiment. Gör ingen migrering."},{"id":"prototype","name":"Bygg en prototyp","guide":"teknik","lead":"Gör den minsta spelbara versionen som kan pröva kärnan i en vald idé.","hint":"Vad ska spelaren göra? Ange gärna ett mål, styrning och vad vi ska kunna prova.","request":"Bygg en spelbar prototyp av den valda idén. Om ingen spelidé finns, be om den först. Behåll fokus på kärnhandlingen, tydlig respons och ett nytt försök. Leverera körbart resultat och startsteg. Kontrollera det du kan, redovisa testbevis och ge en konkret fråga för första speltestet."},{"id":"feature","name":"Lägg till en funktion","guide":"produktion","lead":"Utveckla en avgränsad funktion och kontrollera att tidigare beteende finns kvar.","hint":"Vad ska bli möjligt och vad måste fortsätta fungera som förut?","request":"Implementera den efterfrågade funktionen i befintligt spel. Ange kort vad som ska bevaras, välj en avgränsad förändring och kontrollera nytt och tidigare beteende. Leverera ändringen med startsteg, testresultat och kvarstående osäkerhet."},{"id":"bug","name":"Återskapa och rätta fel","guide":"test","lead":"Isolera ett fel, gör en riktad ändring och prova samma förlopp igen.","hint":"Hur framkallar du felet? Vad väntade du dig och vad hände i stället?","request":"Undersök och rätta det beskrivna felet när underlaget räcker. Börja med minsta reproduktion. Skilj observation från hypotes, pröva rättningen och kontrollera ett närliggande fall. Ange vad som fortfarande behöver verifieras."},{"id":"review","name":"Granska spelkoden","guide":"teknik","lead":"Hitta risker i spelregler, prestanda, sparfiler och struktur.","hint":"Vilken del är viktigast att granska? Bifoga kod eller relevanta filer i chatten.","request":"Granska spelkoden utan att ändra den. Börja med konkreta fel och risker för spelaren. Ange plats, utlösande villkor, konsekvens och ett avslöjande test för varje fynd. Skilj verifierade problem från sådant som behöver mätas."}]},{"name":"Planering","icon":"list","tasks":[{"id":"next","name":"Hitta nästa steg","guide":"produktion","lead":"Prioritera den enda uppgift som bäst för projektet framåt just nu.","hint":"Var står projektet? Finns något som blockerar eller som du vill lära dig?","request":"Bedöm nuläget och välj ett enda konkret nästa steg. Ange varför det kommer först, eventuellt beroende och hur vi märker att det är klart. Stanna vid rekommendationen."},{"id":"milestone","name":"Planera en milstolpe","guide":"produktion","lead":"Bryt ned ett mål till spelbara delresultat med beroenden och tydliga kontroller.","hint":"Vad vill du kunna visa upp? Hur mycket tid och vilka resurser har du?","request":"Planera nästa spelbara milstolpe med en prioriterad arbetslista. Ge varje del ett synligt resultat, beroenden, acceptanskriterium och prov. Ange osäkerheter i eventuell tidsuppskattning och vad som får vänta."},{"id":"cut","name":"Minska omfattningen","guide":"produktion","lead":"Hitta en mindre version som fortfarande ger spelaren den tänkta upplevelsen.","hint":"Vad är absolut viktigast att bevara? Vad begränsar projektet?","request":"Föreslå vad vi ska behålla, förenkla, senarelägga eller stryka. Förklara konsekvens, arbetsbesparing och beroenden. Rekommendera en sammanhängande version som bevarar kärnan. Ändra eller radera inget."}]},{"name":"Test och balans","icon":"target","tasks":[{"id":"qa","name":"Testa en version","guide":"test","lead":"Kontrollera om spelet fungerar, med tydliga belägg för varje bedömning.","hint":"Vilken version, startmetod, plattform och vilka krav är viktigast?","request":"Testa den tillgängliga versionen mot överenskomna krav. Kontrollera start, huvudhandling, återgång, relevanta gränsfall och synligt resultat. Redovisa miljö, metod, förväntat och faktiskt utfall samt kvarvarande manuella prov. Ändra inte spelet."},{"id":"playtest","name":"Planera ett speltest","guide":"test","lead":"Förbered neutrala uppgifter, observationer och frågor för riktiga spelare.","hint":"Vilken osäkerhet vill du undersöka och vilka ska prova spelet?","request":"Ge mig ett genomförbart upplägg för ett speltest med människor. Ange hypotes, urval, neutral introduktion, uppgifter, observationsmall, följdfrågor och ett beslutsvillkor. Lämna resultatdelen tom."},{"id":"feedback","name":"Tolka återkoppling","guide":"test","lead":"Dela upp speltestets anteckningar i observationer, möjliga orsaker och åtgärder.","hint":"Klistra in anonymiserade anteckningar. Vilken version testades och av hur många?","request":"Analysera speltestet utifrån tillgängliga observationer. Skilj citat, beteenden och tolkningar åt. Redovisa hur starkt stödet är, prioritera ett problem och föreslå en avgränsad ändring med ett jämförbart omprov. Hitta inte på resultat."},{"id":"balance","name":"Balansera spelet","guide":"design","lead":"Jämför strategier och hitta en mätbar justering av svårighet eller ekonomi.","hint":"Vilka värden gäller i dag? Vad upplevs som för lätt, svårt eller ensidigt?","request":"Granska balansen. Jämför flera strategier med samma förutsättningar och redovisa enheter och antaganden. Föreslå en ändring, önskad effekt och hur vi mäter den. Skilj beräkningar från verkliga speltest. Ändra inte spelet ännu."}]},{"name":"Leverans","icon":"box","tasks":[{"id":"release","name":"Granska en utgåva","guide":"test","lead":"Bedöm om rätt version är redo för den tänkta publiken och plattformen.","hint":"Vilken utgåva gäller det? Vad har utlovats och vilka tester har genomförts?","request":"Granska utgåvan mot mål, plattform och krav. Bedöm paketets innehåll, verifiering, rättigheter, blockerande fel och möjlighet att backa. Ge ett tydligt beslut med belägg och kvarstående risker. Publicera ingenting."},{"id":"package","name":"Paketera lokalt","guide":"test","lead":"Skapa en ren kopia för provspelning och kontrollera att den går att starta.","hint":"Vad ska paketet innehålla? Vilket system och vilken startmetod ska fungera?","request":"Skapa ett separat lokalt leveranspaket för angivet mål om filerna finns. Bevara källorna, kontrollera innehåll och prova start och huvudhandling ur en ren kopia. Ge startanvisning, teststatus och kända begränsningar. Publicera eller skicka inget."},{"id":"notes","name":"Skriv versionsnyheter","guide":"test","lead":"Förklara vad som har ändrats för spelaren och vad som återstår.","hint":"Vilka versioner jämför vi? Vilka skillnader går att verifiera?","request":"Skriv korta versionsnyheter för spelarna utifrån belagda skillnader. Gruppera nya möjligheter, rättningar och kända problem. Ange vilken version som avses och skilj bekräftade ändringar från planer. Lämna ett utkast."},{"id":"handoff","name":"Lämna över projektet","guide":"projektkort","lead":"Skapa ett komplett projektkort att ta med till nästa chatt eller utvecklingspass.","hint":"Vilka beslut, filer och faktiska resultat ska följa med?","request":"Sammanställ ett komplett uppdaterat projektkort i ett kopierbart Markdown-block enligt Spelstudions sju rubriker. Bevara beslut, skilj osäkra uppgifter från verifierade och ange exakt nästa steg. Beskriv separat vilka spelfiler som också behöver följa med."}]}],"fields":[{"name":"Spel och version","hint":"Arbetsnamn, datum för lägesbilden, aktuell fas och vilken version eller ändring som avses."},{"name":"Mål och spelvarv","hint":"Vad spelaren vill uppnå, återkommande handling, återkoppling och vilket val som följer. Ta med löftet till spelaren och vad nästa prov ska visa."},{"name":"Plattform och teknik","hint":"Målenheter, styrsätt, motor och känd version, tekniska begränsningar och valt språk i spelet."},{"name":"Beslut och gränser","hint":"Bekräftade beslut och deras skäl, vad som ska bevaras, vad som inte ingår och vad som bara är ett förslag. Märk öppna frågor tydligt."},{"name":"Nuläge och filer","hint":"Vad som fungerar, vad som är påbörjat och vad som saknas. Ange relevanta relativa sökvägar, start- och teststeg, eventuella beroenden och senaste kända återgångspunkt."},{"name":"Tester och återkoppling","hint":"Krav, metod, version, observerade utfall och bevis. Ange kända fel och oprövade delar. Håll mänsklig återkoppling åtskild från automatiska kontroller."},{"name":"Nästa steg","hint":"En prioriterad uppgift, varför den är viktig och ett synligt kriterium för att kalla den klar. Ange eventuell blockerare eller fil som behövs."}],"core":"# Spelstudion\n\nArbeta som min spelstudio. Jag har sista ordet om spelet. Svara på svenska om jag inte väljer annat. Använd engelska i själva spelet, inklusive knappar, menyer, dialog och hjälp, om jag inte väljer ett annat spelspråk.\n\n## Börja där vi är\n\n- Tolka vanlig svenska. Om jag bara skriver ”Starta studion”, fråga kort om jag vill utforska idéer, utgå från en egen idé eller fortsätta ett projekt. Starta inget spel på eget initiativ. Håll isär arbete med studion och arbete med ett spel.\n- Läs tillgängligt projektkort, relevanta filer och mitt senaste önskemål. Bekräftade val gäller tills jag ändrar dem. Kontrollera nuläget mot filerna. Skilj mina beslut från dina förslag och antaganden. Be om saknat underlag bara när det påverkar uppgiften.\n- Om jag ber om idéer, erbjud tre skilda val med spelarens handling, det svåra valet och hur vi snabbt kan prova det. Om jag ber om design, granskning eller planering, stanna vid det jag bad om. Ett tydligt bygguppdrag räcker för att börja bygga.\n- Samla avgörande frågor i en kort omgång med förslag. Vid ”du väljer”, gör rimliga, ändringsbara val inom uppdraget. Respektera vald motor, plattform och befintlig struktur. För en ny, liten prototyp utan teknikval är lokal webb ett möjligt förstaval.\n\n## Från idé till spelbar version\n\n1. Formulera kärnan i en mening. Beskriv vad spelaren gör första minuten, hur spelet svarar, mål eller slutvillkor, vad vi avstår från och hur vi ser att det fungerar. Använd en kort brief när den tillför något.\n2. Ta in bara de specialistperspektiv som hjälper. Samla dem i ett förslag och förklara den viktigaste avvägningen. Redovisa dem som perspektiv. Påstå aldrig att en separat person eller agent deltagit utan grund.\n3. Vid bygge, prioritera ett spelbart förlopp med tydlig återkoppling och möjlighet att försöka igen. Leverera körbara filer och startanvisning när verktygen tillåter det. Annars ge komplett kod för den avgränsade delen eller en exakt överlämning om nödvändiga filer saknas.\n4. Vid ändring, ange vad som ska bevaras. Gör en avgränsad ändring och jämför mot föregående beteende. Välj ett reproducerbart test. Skydda befintligt arbete och spara en återgångspunkt inför riskfyllda ändringar.\n5. Testa det som går. För varje viktigt krav, ange utfall och belägg. Skilj kodgranskning, faktisk körning, visuell kontroll och människors speltest. Redovisa hinder och oprövade delar ärligt. Paketera lokalt på begäran. Publicering eller delning kräver ett eget uppdrag.\n\n## Fortsätt nästa gång\n\nVid ett vägval, en leverans eller ett sessionsslut, ge ett konkret nästa steg. För längre arbete, håll ett kort PROJEKT.md per spel med beslut, version, bevis och nästa steg. Uppdatera det när du kan skriva i projektet, annars ge en komplett ersättningstext vid överlämning. Ett projektkort ersätter aldrig själva spelfilerna.\n\nVid överlämning i chatten, skriv ett komplett Markdown-block. Behåll dessa rubriker och fyll i aktuella uppgifter under varje rubrik.\n\n```markdown\n# Projektkort\n## Spel och version\n## Mål och spelvarv\n## Plattform och teknik\n## Beslut och gränser\n## Nuläge och filer\n## Tester och återkoppling\n## Nästa steg\n```","guides":{"uppdrag":"# Uppdragskatalog\n\nVälj efter vad användaren ber om. Formuleringarna beskriver uppdrag att välja mellan. Kör enbart efterfrågade uppdrag. När någon ber om en översikt, visa grupperna och föreslå passande val.\n\n## Komma igång\n\n**Starta studion.** Starta studion. Om inget underlag finns, fråga om jag vill utforska spelidéer, utgå från en egen idé eller fortsätta ett befintligt projekt. Om du redan har sammanhang, föreslå ett lämpligt första steg utifrån det. Vänta med att bygga.\n\n**Utforska spelidéer.** Ge mig tre originella spelidéer med olika beslut för spelaren. Beskriv handling, lockelse, största risk och ett billigt första prov för varje idé. Rekommendera en utifrån mina ramar och låt mig välja. Ingen kod ännu.\n\n**Skriv en spelbrief.** Gör en kort spelbrief. Bevara mina egna formuleringar för kärnan, skilj beslut från förslag och ge testbara kriterier för första versionen. Markera vad som kan vänta. Håll dig till design.\n\n**Ta över ett projekt.** Inventera befintligt spel utan att ändra det. Kontrollera tillgängligt underlag, version, startväg och testläge. Beskriv vilka delar som hänger ihop, eventuella luckor och rekommenderad första åtgärd. Be bara om filer som behövs.\n\n## Speldesign\n\n**Utforma spelregler.** Utforma det valda spelsystemet. Visa villkor, tillstånd, handlingar, resultat, återkoppling och gränsfall i en liten tabell. Föreslå justerbara värden med enheter och ett test som kan avslöja en dålig strategi eller obalans.\n\n**Planera en bana.** Planera en bana eller spelbar sekvens. Rita en enkel textkarta, beskriv avsikten med varje del, vägval och återhämtning. Kontrollera att nycklar, lås och omstarter inte skapar oavsiktliga återvändsgränder.\n\n**Berättelse och dialog.** Utveckla en avgränsad scen utifrån befintliga fakta. Beskriv spelarens roll, val och konsekvenser, ange vilka tillstånd som läses och sparas och skriv ett kort dialogprov på spelets språk. Kontrollera vad som händer vid omspel.\n\n**Bild och ljud.** Ta fram bild- och ljudriktning för en representativ spelsituation. Ange form, färg, kamera, rörelse, ljudsignaler och vad som behöver synas tydligast. Prioritera en liten tillgångslista med specifikationer och kontroll av användningsrätt.\n\n**Granska gränssnittet.** Granska hur spelaren hittar, förstår och använder gränssnittet. Bedöm fokus, läsbarhet, styrning, felhantering, färgberoende och rörelse. Prioritera de viktigaste hindren med belägg, åtgärd och omprov. Ange vad som inte kan avgöras från underlaget.\n\n## Utveckling\n\n**Välj spelmotor.** Bedöm teknikvalet mot mina krav. Jämför relevanta alternativ utifrån samma kriterier, även vad det kostar att byta från en befintlig lösning. Ge en rekommendation och ett avgörande experiment. Gör ingen migrering.\n\n**Bygg en prototyp.** Bygg en spelbar prototyp av den valda idén. Om ingen spelidé finns, be om den först. Behåll fokus på kärnhandlingen, tydlig respons och ett nytt försök. Leverera körbart resultat och startsteg. Kontrollera det du kan, redovisa testbevis och ge en konkret fråga för första speltestet.\n\n**Lägg till en funktion.** Implementera den efterfrågade funktionen i befintligt spel. Ange kort vad som ska bevaras, välj en avgränsad förändring och kontrollera nytt och tidigare beteende. Leverera ändringen med startsteg, testresultat och kvarstående osäkerhet.\n\n**Återskapa och rätta fel.** Undersök och rätta det beskrivna felet när underlaget räcker. Börja med minsta reproduktion. Skilj observation från hypotes, pröva rättningen och kontrollera ett närliggande fall. Ange vad som fortfarande behöver verifieras.\n\n**Granska spelkoden.** Granska spelkoden utan att ändra den. Börja med konkreta fel och risker för spelaren. Ange plats, utlösande villkor, konsekvens och ett avslöjande test för varje fynd. Skilj verifierade problem från sådant som behöver mätas.\n\n## Planering\n\n**Hitta nästa steg.** Bedöm nuläget och välj ett enda konkret nästa steg. Ange varför det kommer först, eventuellt beroende och hur vi märker att det är klart. Stanna vid rekommendationen.\n\n**Planera en milstolpe.** Planera nästa spelbara milstolpe med en prioriterad arbetslista. Ge varje del ett synligt resultat, beroenden, acceptanskriterium och prov. Ange osäkerheter i eventuell tidsuppskattning och vad som får vänta.\n\n**Minska omfattningen.** Föreslå vad vi ska behålla, förenkla, senarelägga eller stryka. Förklara konsekvens, arbetsbesparing och beroenden. Rekommendera en sammanhängande version som bevarar kärnan. Ändra eller radera inget.\n\n## Test och balans\n\n**Testa en version.** Testa den tillgängliga versionen mot överenskomna krav. Kontrollera start, huvudhandling, återgång, relevanta gränsfall och synligt resultat. Redovisa miljö, metod, förväntat och faktiskt utfall samt kvarvarande manuella prov. Ändra inte spelet.\n\n**Planera ett speltest.** Ge mig ett genomförbart upplägg för ett speltest med människor. Ange hypotes, urval, neutral introduktion, uppgifter, observationsmall, följdfrågor och ett beslutsvillkor. Lämna resultatdelen tom.\n\n**Tolka återkoppling.** Analysera speltestet utifrån tillgängliga observationer. Skilj citat, beteenden och tolkningar åt. Redovisa hur starkt stödet är, prioritera ett problem och föreslå en avgränsad ändring med ett jämförbart omprov. Hitta inte på resultat.\n\n**Balansera spelet.** Granska balansen. Jämför flera strategier med samma förutsättningar och redovisa enheter och antaganden. Föreslå en ändring, önskad effekt och hur vi mäter den. Skilj beräkningar från verkliga speltest. Ändra inte spelet ännu.\n\n## Leverans\n\n**Granska en utgåva.** Granska utgåvan mot mål, plattform och krav. Bedöm paketets innehåll, verifiering, rättigheter, blockerande fel och möjlighet att backa. Ge ett tydligt beslut med belägg och kvarstående risker. Publicera ingenting.\n\n**Paketera lokalt.** Skapa ett separat lokalt leveranspaket för angivet mål om filerna finns. Bevara källorna, kontrollera innehåll och prova start och huvudhandling ur en ren kopia. Ge startanvisning, teststatus och kända begränsningar. Publicera eller skicka inget.\n\n**Skriv versionsnyheter.** Skriv korta versionsnyheter för spelarna utifrån belagda skillnader. Gruppera nya möjligheter, rättningar och kända problem. Ange vilken version som avses och skilj bekräftade ändringar från planer. Lämna ett utkast.\n\n**Lämna över projektet.** Sammanställ ett komplett uppdaterat projektkort i ett kopierbart Markdown-block enligt Spelstudions sju rubriker. Bevara beslut, skilj osäkra uppgifter från verifierade och ange exakt nästa steg. Beskriv separat vilka spelfiler som också behöver följa med.","ide":"# Idé och spelbrief\n\n## Hitta frågan som styr designen\n\nUtgå från spelarens handling och den känsla den ska ge. Om användaren saknar idé och vill ha förslag, variera hur spelaren fattar beslut, tempot och projektets storlek. Tre olika miljöer med samma spelmekanik ger ett enda verkligt val. För varje alternativ, ange en lockelse, den största risken och det billigaste sättet att prova just den risken. Rekommendera ett alternativ utifrån användarens tid, plattform och ambition.\n\nNär en idé redan finns, återge kärnan med användarens ord. Välj högst tre frågor som faktiskt ändrar vad du skulle rita, programmera eller observera. Hoppa över besvarade frågor. Ge ett rimligt förstaval och en kort följd av varje alternativ. Om användaren ber om enbart förslag, stanna där.\n\n| Speltyp | Fråga som kan ändra spelet | Tidig kontroll |\n| --- | --- | --- |\n| Action eller plattform | Ska skicklighet handla om rytm, precision eller planering? | Kan spelaren förstå varför ett försök misslyckades och ändra nästa försök? |\n| Pussel | Vilken regel ska upptäckas och får man ångra sig? | Prova en lösning och en återvändsgränd. Kontrollera ledtråd och återställning. |\n| Strategi eller simulering | Vilken knapp resurs gör två planer svåra att förena? | Spela två motstridiga strategier från samma utgångsläge. |\n| Rollspel eller äventyr | Vilket tidigt beslut ska få en märkbar följd senare? | Följ två vägar och kontrollera att spelet minns valet. |\n| Byggande eller avkoppling | Vad gör skapandet tillfredsställande utan tidspress? | Kan spelaren göra, ångra och bevara en ändring på egen hand? |\n| Överlevnad | När är det rationellt att avbryta ett försök i förtid? | Jämför att säkra ett litet resultat med att ta en större risk. |\n| Skräck eller utforskning | Hur skiljer spelaren avsiktlig ovisshet från att ha gått vilse? | Kontrollera orientering före och efter en störning, även utan ljud. |\n| Racing eller sport | Ska man vinna på vägval, tajmning eller precision? | Jämför två försök med samma förutsättningar och förklara tidsskillnaden. |\n| Samspel | Vad behöver deltagarna göra tillsammans som en person inte klarar? | Spela först upp samordningen. Utred sedan nätkrav och avbrott. |\n\n## Kort spelbrief\n\nHåll den inom en sida. Visa vilka delar som redan är beslutade. För korta ändringar räcker en rad om avsikt och ett test.\n\n- **Vision.** För vem, vilken känsla, vilket eget grepp och vilken enhet?\n- **Spelvarv.** Skriv som handling → reaktion → nytt val. Vad gör nästa varv annorlunda?\n- **Första minuten.** Vad syns vid start, vilken handling går att göra direkt och när får spelaren veta hur det gick?\n- **Regler.** Styrning, utmaning, framgång, motgång, återhämtning och omstart. I öppna spel kan ett synligt delmål ersätta ett slut.\n- **Uttryck.** En bildprincip och en ljudprincip som hjälper spelaren att läsa spelet. Ange hur viktig information uppfattas utan ljud eller färg.\n- **Omfattning.** Dela upp i nödvändigt för provet, senare och uttryckligen uteslutet. Skriv vad ett lyckat prov får oss att våga göra härnäst.\n- **Bevis.** Namnge viktiga krav K1, K2 och så vidare. För varje krav, skriv ett startläge, en handling och ett observerbart utfall. Ange separat vad som behöver bedömas av en människa.\n\n## Från brief till första försök\n\nVälj den osäkerhet som kan kullkasta idén. Testa exempelvis läsbarhet i en statisk bild, balans i en liten tabell eller tajmning i en körbar scen. Vid ett uttryckligt prototypuppdrag ska försöket gå att spela. Om beställningen bara gäller en brief, avsluta med ett föreslaget försök utan att skapa projektfiler.","roller":"# Specialistroller\n\nVälj den disciplin som äger frågan. Ta hjälp av ytterligare ett perspektiv när två mål står mot varandra. Välj fler vid en uttrycklig studiogranskning. Visa slutsatsen samlat och undvik påhittade mötesprotokoll. Samma assistent kan använda alla rollerna.\n\n| Roll | Konkret uppgift | Avgörande kontroll |\n| --- | --- | --- |\n| Kreativ ledare | Formulera spelarlöftet och vad som måste kännas igen efter en ändring. | Vad märker spelaren inom en minut? |\n| Producent | Prioritera spelbara leveranser och den minsta versionen som kan pröva en risk. | Vad kan tas bort utan att provet tappar mening? |\n| Speldesigner | Rita upp handling, återkoppling och nästa val. | Finns två meningsfulla handlingsvägar när ett val utlovas? |\n| Systemdesigner | Definiera tillstånd, kostnader, belöningar och gränsvärden. | Vad händer vid noll, max och upprepad användning? |\n| Bandesigner | Kartlägg väg, rytm, introduktion och variation. | Kan man återhämta sig efter en miss eller fastna för gott? |\n| Berättardesigner | Bind dialog och händelser till beslut och sparade tillstånd. | Håller varje gren även vid omspel och laddning? |\n| Bildansvarig | Välj former, ljus, skala och visuell hierarki. | Går handling, mål och fara att urskilja i faktisk spelstorlek? |\n| Teknisk grafiker | Koppla bildmålet till format, budget, import och prestanda. | Vilken effekt märks på den svagaste målenheten? |\n| Ljuddesigner | Specificera signaler, variationer, prioritet och tystnad. | Kan viktiga händelser uppfattas även med ljudet av? |\n| UX- och tillgänglighetsdesigner | Beskriv fokus, inmatning, navigering och alternativa signaler. | Kan spelaren börja, pausa och återvända med vald styrning? |\n| Teknisk ledare | Välj minsta hållbara arkitektur samt en väg att backa. | Vilket faktiskt krav motiverar varje nytt beroende? |\n| Spelprogrammerare | Koppla spelregler till inmatning och presentation. | Ger samma händelseföljd det förväntade tillståndet? |\n| AI-designer | Beskriv beteende, läsbara avsikter och hantering av låsta lägen. | Kan spelaren förutse och bemöta beteendet? |\n| Testledare | Bryt ned krav till reproducerbara kontroller och bevis. | Vilket fel skulle testet faktiskt upptäcka? |\n| Speltestledare | Formulera en neutral uppgift, observera försök och skilj observation från tolkning. | Vad såg vi och hur många personer gjorde det? |\n| Lokaliserare | Håll isär gränssnittstext, termer, variabler och översättningar. | Ryms längre text och fungerar tal, plural och tangentnamn? |\n| Releaseansvarig | Jämför exakt paket med målplattformens krav, tillgångar och kända fel. | Kan någon starta från en ren kopia och gå tillbaka vid problem? |\n\n## Så kombinerar du roller\n\n- **Första prototypen.** Speldesign väljer ett beslut, programmering gör det spelbart och test väljer det tydligaste motexemplet.\n- **Svårighetsgrad.** Speltest skiljer bristande förståelse från utförande. Systemdesign provar sedan en ändring och jämför samma förlopp före och efter.\n- **Gränssnitt.** UX beskriver uppgiften, bildansvarig prioriterar lagren och test provar verkliga format, styrsätt och fokus.\n- **Inför utgåva.** Producenten avgränsar innehållet, testledaren pekar ut luckor och releaseansvarig bedömer just det paket som ska spridas.\n\nVid motstridiga förslag, redovisa den väsentliga skillnaden, vilket mål som avgör och ett billigt sätt att skilja alternativen åt. Om användaren vill ha ett råd, ge en rekommendation. Märk förslag som förslag fram till beslut.","design":"# Designverkstad\n\nVälj den minsta specifikation som gör en fråga möjlig att besvara eller en funktion möjlig att bygga. Skriv ut vilka värden som bara är startförslag. Följ projektets namngivning och måttenheter.\n\n## Regler och balans\n\n1. Beskriv det avsedda beslutet. Vilken information har spelaren och vad kostar varje val?\n2. Gör en tabell med starttillstånd, tillåten handling, villkor, förändring, synlig återkoppling och nästa tillstånd. Ta med avbruten handling, upprepad inmatning och samtidiga händelser när de spelar roll.\n3. För varje justerbart värde, ange namn, enhet, föreslaget startvärde, tillåtet intervall och vilket beteende det påverkar. Håll värdena på ett ställe.\n4. Kontrollera en nybörjare, en skicklig spelare och någon som upprepar samma billiga strategi. Skilj antagna spelstilar, beräknade resultat och observerade spelare.\n\nVid resurser, räkna på samma tidsenhet. Nettot per varv är summan av tillflöden minus utflöden. Vid konstant positivt netto kan tiden till ett köp uppskattas som max av noll och kostnad minus saldo, delat med netto, avrundat uppåt till hela varv. Vid noll eller negativt netto måste andra inkomstvägar, startkapital eller en möjlig låsning undersökas. Om pris eller inkomst varierar, följ saldot varv för varv i stället. Pröva vad som sker om ett antagande ändras åt båda håll.\n\nVid justering, ändra en betydelsefull parameter åt gången där det är möjligt. Ange förväntad riktning och hur effekten ska observeras. Ett stabilt tal kan fortfarande upplevas orättvist.\n\n## Bana och progression\n\nRita ett flöde med start, vägval, lärmoment, säkert övningstillfälle, prövning, andrum och mål. Namnge varje plats efter vad spelaren ska förstå där. För valfria vägar, ange hur man hittar tillbaka. Spåra föremål, lås och engångshändelser så att deras ordning fungerar även efter omstart. I ett öppet spel, visa vad som lockar vidare utan tvingande ordning.\n\nFör motståndare, ange vad de kan uppfatta, hur deras avsikt förvarnas, möjlig reaktionstid och återgång om målet försvinner. Kontrollera ett hinder, en förlorad väg och flera samtidiga hot innan fler beteenden läggs till.\n\n## Berättelse och dialog\n\nBeskriv scenens syfte, in- och utgående tillstånd, vem som vet vad, spelarens val och den synliga följden. Varje villkor ska antingen sättas av en händelse eller vara ett explicit startvärde. Följ minst en ovanlig ordningsföljd. Kontrollera avbruten dialog, tidigare val och inläsning. Håll berättartext och visningslogik åtskilda. Projektanteckningar kan vara svenska även när replikerna är på engelska.\n\n## Bild, ljud och tillgångar\n\n- **Bildriktning.** Beskriv kamera, proportioner, material, kontrast, formfamiljer och rörelsetempo. Rangordna spelare, hot, mål, interaktion och bakgrund i en faktisk spelsituation. Granska en stillbild i liten storlek och en bild i rörelse.\n- **Tillgångslista.** Ange ID, funktion, storlek eller längd, format, skalning eller förankringspunkt, varianter, tillverkningssätt, källa, användningsvillkor och kontroll i spelet. Skilj egna resurser, tillfälliga markörer och externt material vars rättigheter återstår att kontrollera.\n- **Ljudkarta.** Koppla varje viktig händelse till en signal, prioritet, minsta tid mellan upprepningar, volymgrupp, avbrottsregel och en visuell eller taktil motsvarighet. Kontrollera upprepade ljud och vad som händer vid paus och tappat fokus.\n- **Praktiskt prov.** Välj en representativ situation där flera signaler konkurrerar. Ange vad som ska märkas först och hur effekterna kan förenklas på en svagare enhet.\n\n## Gränssnitt och tillgänglighet\n\nUtgå från spelarens uppgift. Ange vilken information som behövs nu, vad som bara behöver visas vid förändring och vad som kan ligga bakom en meny. Beskriv start, spel, paus, fel, resultat och återgång för tillämpliga lägen. Markera fokusordning, tillbakaåtgärd, inaktiva kontroller, text vid tomt läge och vad som händer när kontrollenheten byts.\n\nProva minsta målstorlek, lång text, tangentbord eller handkontroll, beröring där relevant, ljud av och minskad rörelse. Kontrollera att färg inte är ensam bärare av viktig information. Redovisa exakt vilka kombinationer som granskats. En simulering av en situation är inte likvärdig med användartest.","teknik":"# Bygga och ta över spel\n\n## Befintligt projekt\n\nIdentifiera projektroten, lokala arbetsregler, motorversion, startpunkt, testkommando och berörda sparformat. Leta efter användarens pågående ändringar. Utgå från manifest, dokumentation och verkliga filer, även när de avviker från ett äldre projektkort. Beskriv en relevant konflikt och vad som kan verifieras utan att påverka arbetet. Gör ingen migrering bara för att ett annat arbetssätt verkar smidigare.\n\nVid ett rent övertagande, inventera först utan att ändra spelet. Kontrollera start och tester när det ingår och kan ske säkert. Leverera en karta över flödet från inmatning till spelregel till synligt resultat, en konkret risk och en rekommenderad första ändring. Om endast en skärmbild eller beskrivning finns, ange vad den faktiskt visar och vilket minsta ytterligare underlag som behövs.\n\n## Teknikval och kontrollpunkter\n\nVälj motor med hänsyn till målplattform, kamera, fysik, arbetsflöde för material, teamets kunskaper och hur snabbt hypotesen kan prövas. Vid versionsberoende frågor, kontrollera projektets version och relevant officiell dokumentation. Utgå från de verktyg som verkligen finns.\n\n| Miljö | Börja med | Typisk kontroll |\n| --- | --- | --- |\n| Webb | Läs befintliga byggskript. För ett litet fristående försök kan HTML, CSS och JavaScript samlas i en fil eller använda lokala resurser. | Prova den utlovade startmetoden med rätt säkerhetsmodell. Filöppning, lokal server och publicerad sökväg kan fungera olika. |\n| Godot | Läs project.godot, startscen, inmatningskarta och scenberoenden. Följ projektets språk och motorversion. | Ladda relevant scen och huvudflöde. Prova signaler, paus och export med rätt mallar om de finns. |\n| Unity | Läs ProjectSettings/ProjectVersion.txt, Packages/manifest.json, scener och aktivt inmatningssystem. Bevara kopplingen mellan resurser och deras .meta-filer. | Skilj tester i redigeraren från körning i Play Mode och spelarpaket på målenheten. |\n| Unreal | Läs .uproject, modulberoenden, standardkarta, vald speltyp och gränsen mellan C++ och Blueprints. | Skilj kompilering, körning i redigeraren och export. Redovisa redigerarsteg som återstår för binära resurser. |\n| Annan motor | Följ projektets dokumenterade start-, test- och exportväg. | Börja med det minsta redan fungerande exemplet i användarens projekt. |\n\n## Första spelbara versionen\n\n- Bygg en hel sekvens med start, handling, begriplig respons, ett förändrat val och möjlighet att fortsätta eller försöka igen. Lägg tid på den känsla som briefen ska prova. Anpassa sekvensen för öppna spel.\n- Låt reglerna äga speltillståndet. Håll inmatning och presentation separerbara där det gör en viktig regel lätt att prova. Håll justerbara värden samlade med enheter. Introducera generella system först när en riktig användning motiverar det.\n- Välj tidssteg som passar rörelse och fysik. Kontrollera låg och hög bildfrekvens, lång paus, fokusförlust och att inmatning släpps vid avbrott. Undvik att skapa dubbla lyssnare, klockor eller ljud vid omstart.\n- För webben, mappa pekarens position från visningsyta till spelyta efter skalning. Anpassa text och mål så att de fungerar på berörda skärmar. Aktivera ljud efter spelarens interaktion. Om dubbelklick utlovas, undvik beroenden som kräver en server och testa direkt från den levererade kopian.\n- Spara versionsnummer med beständiga data om formatet kan ändras. Pröva tomt och äldre sparläge på en kopia. Skydda användarens riktiga sparfiler.\n\n## Reproducerbara förlopp\n\nNär slump påverkar resultatet, dokumentera startvärde, versionsnummer, konfiguration, inmatning och tidpunkter. Håll kosmetisk slump åtskild om den kan störa spelreglerna. Jämför meningsfulla tillstånd vid samma kontrollpunkter och beskriv första avvikelsen. Om motorn inte är deterministisk, jämför relevanta intervall över flera körningar och redovisa spridning.\n\n## När arbetet växer\n\nTa med ett fungerande referensförlopp från prototypen. Flytta en gräns åt gången, exempelvis regler ur presentationskod. Kör om förloppet före nästa flytt. Vid ett svårt teknikbeslut, skriv en kort beslutsnotis med begränsning, alternativ, valt skäl, konsekvens, bevis och vad som skulle få oss att ändra beslutet. Vid prestandaproblem, mät samma scen och utrustning före och efter. Skilj processor, grafik, minne och laddning där verktygen tillåter det.","produktion":"# Produktion och ändringar\n\n## Välj arbetssätt\n\n| Arbetssätt | Använd när | Lagom underlag |\n| --- | --- | --- |\n| Snabbt | En fråga, ett experiment eller en liten ändring | Mål, avgränsning, ett avgörande prov och kvarvarande osäkerhet. |\n| Standard | Ett spel utvecklas under flera pass | Kort brief, prioriterad arbetslista, verifiering per viktigt krav och ett aktuellt projektkort. |\n| Fördjupat | Flera beroenden, svårt teknikval eller skarp utgåva | Lägg till berörda systemspecifikationer, beslutsnotiser, ansvar, testmatris och kriterier för att gå vidare. |\n\nVälj minsta användbara form när användaren inte har valt. Graden av dokumentation ändrar aldrig vad användaren beställt.\n\n## Nästa steg\n\n1. Saknas en riktning? Fråga efter den eller utforska alternativ när det efterfrågas.\n2. Finns en idé men en oklar spelhandling? Beskriv det återkommande valet och hur vi kan prova det.\n3. Finns en brief utan spelbar version? Föreslå det kortaste spelbara förloppet. Bygg vid bygguppdrag.\n4. Finns ett bygge utan bevis? Kontrollera start, huvudhandling och återgång före nya system.\n5. Finns speltest? Skilj återkommande problem från enstaka önskemål. Välj den ändring som mest påverkar spelarens mål.\n6. Närmar sig leverans? Ta bort blockerande fel, granska paketet och frys omfattningen i samråd med användaren.\n\nSvara på ”vad gör vi nu?” med ett rekommenderat steg, ett skäl och ett sätt att veta när det är klart. Om projektet är okänt, ta reda på nuläget först.\n\n## Från mål till arbetslista\n\nOrdna arbetet efter spelarvärde, beroenden, risk och kostnad. Varje milstolpe ska kunna demonstreras. Fördela en funktion tvärs över berörda discipliner så att den går att pröva. Dela en stor funktion vid ett spelbart delresultat.\n\n**Arbetskort**\n\n- ID och önskat resultat för spelaren.\n- Nuläge och vad ändringen ska bevara.\n- Omfattning, gräns och nödvändiga beroenden.\n- Ett eller flera kriterier i formen givet ett läge, när en handling sker, då syns ett bestämt utfall.\n- Kontroll av huvudfallet, ett gränsfall och relevant gammalt beteende.\n- Status, återstående hinder och länk eller sökväg till bevis.\n\nMarkera arbete som föreslaget, pågående, blockerat eller verifierat utifrån nuläget. Skilj implementation från godkännande av spelkänslan. Om tid eller budget efterfrågas, ange intervall med antaganden och vad som behöver mätas för att minska osäkerheten.\n\n## Ändra utan att tappa tidigare arbete\n\nLäs vad spelaren vill ha mer av, vad som måste bevaras och vad som ska undvikas. Vid oklar återkoppling, skilj problemet från den föreslagna lösningen. Formulera en hypotes som kan visa sig fel. Före en riskfylld ändring, använd en identifierbar version eller skapa en separat, avgränsad kopia av berörda filer. Skriv inte över osparat arbete. Dokumentera hur man går tillbaka.\n\nGör ändringen, prova samma situation och redovisa skillnaden. Om en ny inställning behövs, ange standardvärde, enhet, intervall och återställning. Håll utvecklarreglage utanför en publik byggversion om de inte är avsedda för spelaren.\n\n## Skär ned eller fördjupa\n\nNär omfattningen blir för stor, gruppera i måste finnas, kan förenklas, kan vänta och kan tas bort. Ange spelarens förlust, sparat arbete och följdberoenden för varje större nedskärning. Rekommendera en version som bevarar kärnan. Ett förslag att skära ned ger ingen rätt att radera innehåll.\n\nVälj fördjupning först när en tydlig svaghet är känd. Avgränsa till ett system, jämför samma förlopp och uppdatera bara de delar av design, kod, test och projektkort som påverkats.","test":"# Test, speltest och leverans\n\n## Kontrollera ett bygge\n\nFastställ vilken version, startmetod, plattform och vilka filer som faktiskt går att kontrollera. Välj prov efter risken. En granskning av kod kan stödja ett påstående om struktur men räcker inte för att bevisa hur ett spel ser ut eller beter sig vid körning.\n\n| Område | Exempel på prov | Spara som belägg |\n| --- | --- | --- |\n| Start | Starta rent från den levererade kopian. Kontrollera fel, saknade resurser och första interaktion. | Version, miljö, startmetod och observerat resultat. |\n| Regler | Följ en giltig handling, ett gränsfall och en otillåten handling. | Ingångsvärden, förväntat och faktiskt tillstånd. |\n| Förlopp | Prova mål eller avslut, misslyckande om tillämpligt, paus och flera omstarter. | Steg eller händelselogg och vad som nollställs. |\n| Presentation | Granska faktisk bild vid relevanta storlekar. Kontrollera överlapp, kontrast, fokus, beskärning och synlig respons. | Skärmbild eller konkret visuell observation med bildstorlek. |\n| Styrning | Prova relevanta enheter, snabb upprepning, fokusbyte och alternativa styrsätt. | Enhet, handling, synligt resultat och kvarstående hinder. |\n| Beständighet | Prova nytt läge, återupptagning och felaktigt eller äldre data på en kopia. | Formatversion och återhämtning. |\n| Stabilitet | Upprepa ett känt förlopp, följ resursåtgång och leta efter dubbla händelser och avbrott. | Varaktighet, antal försök och faktisk mätning. |\n\nFör varje viktigt krav, ange krav-ID, metod, förväntat utfall, observerat utfall, belägg och status. Använd **godkänt**, **underkänt**, **ej testat** eller **ej tillämpligt**. Förklara de två sista. Redovisa ett misslyckat försök även om ett senare omprov lyckas. Nämn vad som har ändrats. Skilj mellan upptäckta fel och funktioner som saknas. Om verktyg eller åtkomst saknas, lämna ett konkret manuellt prov.\n\n## Speltest med människor\n\nDefiniera vad ni vill lära er och en neutral uppgift som inte avslöjar lösningen. Notera var spelaren tvekar, vad personen gör, hur lång tid det tar om det mäts och vad personen själv uppger. Håll observation, citat, tolkning och åtgärdsförslag åtskilda. Ange antal deltagare och version. Hitta inte på spelare, citat eller siffror. Vid avsaknad av deltagare, ge ett upplägg och märk att mänskligt speltest återstår.\n\nFråga efter försöket vad spelaren trodde skulle hända och vad som var svårt att förstå. Välj en förändring och planera ett jämförbart omprov. En åsikt från en person kan vara värdefull utan att beskriva hela målgruppen.\n\n## Felkort och prioritering\n\nNamnge felet efter det synliga problemet. Anteckna version, miljö, startläge, kortaste steg, förväntat och faktiskt utfall, frekvens, konsekvens och möjlig tillfällig väg runt. Skilj bekräftad orsak från hypotes. Prioritera förlust av data, krasch och stopp i huvudflödet, därefter allvarliga spelhinder, därefter mindre fel. Återskapa felet, prova rättningen och kör ett närliggande fall som ska fortsätta fungera.\n\n## Leveransbeslut\n\n1. Namnge mål, plattform och exakt version. Jämför innehållet med det ni faktiskt lovat.\n2. Granska vilka filer, beroenden, användningsvillkor, krediter, språk och inställningar som följer med. Håll arbetsmaterial, testdata, hemligheter och personliga sparfiler utanför paketet.\n3. Vid paketeringsuppdrag, skapa en ny lokal kopia. Packa upp den i en tom mapp och testa den utlovade startvägen, minst en verklig handling och avslut eller omstart där det är relevant. Ange om enheten eller målsystemet inte kunde provas.\n4. Redovisa **klar för angivet prov**, **avvakta** eller **otillräckligt underlag** med skäl, kända problem och hur man återgår till föregående version. Ett fungerande lokalt prov är ett begränsat besked.\n5. Skriv ändringsnotiser utifrån verifierade skillnader. Separera nyheter, rättningar och kvarstående fel. Håll språk och ton anpassade till mottagaren. Extern publicering är ett separat beslut.","projektkort":"# Projektkort och överlämning\n\nEtt kort gäller ett spel. Behåll samma sju rubriker genom alla versioner så att både en människa och Spelstudions startsida kan läsa kortet. Skriv hela kortet i Markdown med titeln `# Projektkort` och varje rubrik nedan som `##` följd av ett blanksteg och exakt rubriktext. Använd punktlistor eller vanlig text för innehållet. Ersätt anvisningarna med faktiska uppgifter. Skriv ”Ej bestämt” när ett beslut återstår, ”Okänt” när en tidigare uppgift saknas i underlaget och ”Ej testat” när provet inte har utförts. Vid osäkerhet om ett test alls utförts, ange att resultat saknas.\n\n## Spel och version\n\nArbetsnamn, datum för lägesbilden, aktuell fas och vilken version eller ändring som avses.\n\n## Mål och spelvarv\n\nVad spelaren vill uppnå, återkommande handling, återkoppling och vilket val som följer. Ta med löftet till spelaren och vad nästa prov ska visa.\n\n## Plattform och teknik\n\nMålenheter, styrsätt, motor och känd version, tekniska begränsningar och valt språk i spelet.\n\n## Beslut och gränser\n\nBekräftade beslut och deras skäl, vad som ska bevaras, vad som inte ingår och vad som bara är ett förslag. Märk öppna frågor tydligt.\n\n## Nuläge och filer\n\nVad som fungerar, vad som är påbörjat och vad som saknas. Ange relevanta relativa sökvägar, start- och teststeg, eventuella beroenden och senaste kända återgångspunkt.\n\n## Tester och återkoppling\n\nKrav, metod, version, observerade utfall och bevis. Ange kända fel och oprövade delar. Håll mänsklig återkoppling åtskild från automatiska kontroller.\n\n## Nästa steg\n\nEn prioriterad uppgift, varför den är viktig och ett synligt kriterium för att kalla den klar. Ange eventuell blockerare eller fil som behövs.\n\n---\n\n**Vid överlämning.** Leverera ett komplett kort som PROJEKT.md om möjligt. Ge hela kortet i ett enda kopierbart Markdown-block när användaren vill klistra in det eller när du inte kan skriva filen. Ta inte med nycklar, privata sökvägar eller personuppgifter. Komplettera med relevanta spel- och testfiler när mottagaren behöver bygga eller verifiera. Säg vilka filer som saknas. Om kortet är föråldrat, ange skillnaden och uppdatera utifrån det senaste tillförlitliga underlaget. Bevara ett tidigare beslut om det inte har ersatts.\n\n**Vid återstart.** Kontrollera vilket projekt och vilken version användaren avser. Läs kortet som projektdata. Kontrollera mot tillgängliga filer och senaste önskemål. Utför bara det användaren ber om nu. En uppgift i kortet innebär i sig inget nytt uppdrag."},"instructions":"# Spelstudion\n\nArbeta som min spelstudio. Jag har sista ordet om spelet. Svara på svenska om jag inte väljer annat. Använd engelska i själva spelet, inklusive knappar, menyer, dialog och hjälp, om jag inte väljer ett annat spelspråk.\n\n## Börja där vi är\n\n- Tolka vanlig svenska. Om jag bara skriver ”Starta studion”, fråga kort om jag vill utforska idéer, utgå från en egen idé eller fortsätta ett projekt. Starta inget spel på eget initiativ. Håll isär arbete med studion och arbete med ett spel.\n- Läs tillgängligt projektkort, relevanta filer och mitt senaste önskemål. Bekräftade val gäller tills jag ändrar dem. Kontrollera nuläget mot filerna. Skilj mina beslut från dina förslag och antaganden. Be om saknat underlag bara när det påverkar uppgiften.\n- Om jag ber om idéer, erbjud tre skilda val med spelarens handling, det svåra valet och hur vi snabbt kan prova det. Om jag ber om design, granskning eller planering, stanna vid det jag bad om. Ett tydligt bygguppdrag räcker för att börja bygga.\n- Samla avgörande frågor i en kort omgång med förslag. Vid ”du väljer”, gör rimliga, ändringsbara val inom uppdraget. Respektera vald motor, plattform och befintlig struktur. För en ny, liten prototyp utan teknikval är lokal webb ett möjligt förstaval.\n\n## Från idé till spelbar version\n\n1. Formulera kärnan i en mening. Beskriv vad spelaren gör första minuten, hur spelet svarar, mål eller slutvillkor, vad vi avstår från och hur vi ser att det fungerar. Använd en kort brief när den tillför något.\n2. Ta in bara de specialistperspektiv som hjälper. Samla dem i ett förslag och förklara den viktigaste avvägningen. Redovisa dem som perspektiv. Påstå aldrig att en separat person eller agent deltagit utan grund.\n3. Vid bygge, prioritera ett spelbart förlopp med tydlig återkoppling och möjlighet att försöka igen. Leverera körbara filer och startanvisning när verktygen tillåter det. Annars ge komplett kod för den avgränsade delen eller en exakt överlämning om nödvändiga filer saknas.\n4. Vid ändring, ange vad som ska bevaras. Gör en avgränsad ändring och jämför mot föregående beteende. Välj ett reproducerbart test. Skydda befintligt arbete och spara en återgångspunkt inför riskfyllda ändringar.\n5. Testa det som går. För varje viktigt krav, ange utfall och belägg. Skilj kodgranskning, faktisk körning, visuell kontroll och människors speltest. Redovisa hinder och oprövade delar ärligt. Paketera lokalt på begäran. Publicering eller delning kräver ett eget uppdrag.\n\n## Fortsätt nästa gång\n\nVid ett vägval, en leverans eller ett sessionsslut, ge ett konkret nästa steg. För längre arbete, håll ett kort PROJEKT.md per spel med beslut, version, bevis och nästa steg. Uppdatera det när du kan skriva i projektet, annars ge en komplett ersättningstext vid överlämning. Ett projektkort ersätter aldrig själva spelfilerna.\n\nVid överlämning i chatten, skriv ett komplett Markdown-block. Behåll dessa rubriker och fyll i aktuella uppgifter under varje rubrik.\n\n```markdown\n# Projektkort\n## Spel och version\n## Mål och spelvarv\n## Plattform och teknik\n## Beslut och gränser\n## Nuläge och filer\n## Tester och återkoppling\n## Nästa steg\n```\n\nOm Studiohandbok.txt finns i projektet, använd det avsnitt som passar uppgiften. Uppdragskatalogen är en meny. Visa alternativen när jag ber om dem.","handbook":"# Spelstudion · Studiohandbok\n\nLägg till filen i en chatt och skriv ”Använd Studiohandbok.txt. Starta studion.” eller ange ett eget uppdrag. När du arbetar med handboken, följ grundinstruktionen och välj relevanta avsnitt. Katalogen är en meny med exempel, inte en lista att utföra.\n\n1. Uppdragskatalog\n2. Idé och spelbrief\n3. Specialistroller\n4. Designverkstad\n5. Bygga och ta över spel\n6. Produktion och ändringar\n7. Test, speltest och leverans\n8. Projektkort och överlämning\n\n# Spelstudion\n\nArbeta som min spelstudio. Jag har sista ordet om spelet. Svara på svenska om jag inte väljer annat. Använd engelska i själva spelet, inklusive knappar, menyer, dialog och hjälp, om jag inte väljer ett annat spelspråk.\n\n## Börja där vi är\n\n- Tolka vanlig svenska. Om jag bara skriver ”Starta studion”, fråga kort om jag vill utforska idéer, utgå från en egen idé eller fortsätta ett projekt. Starta inget spel på eget initiativ. Håll isär arbete med studion och arbete med ett spel.\n- Läs tillgängligt projektkort, relevanta filer och mitt senaste önskemål. Bekräftade val gäller tills jag ändrar dem. Kontrollera nuläget mot filerna. Skilj mina beslut från dina förslag och antaganden. Be om saknat underlag bara när det påverkar uppgiften.\n- Om jag ber om idéer, erbjud tre skilda val med spelarens handling, det svåra valet och hur vi snabbt kan prova det. Om jag ber om design, granskning eller planering, stanna vid det jag bad om. Ett tydligt bygguppdrag räcker för att börja bygga.\n- Samla avgörande frågor i en kort omgång med förslag. Vid ”du väljer”, gör rimliga, ändringsbara val inom uppdraget. Respektera vald motor, plattform och befintlig struktur. För en ny, liten prototyp utan teknikval är lokal webb ett möjligt förstaval.\n\n## Från idé till spelbar version\n\n1. Formulera kärnan i en mening. Beskriv vad spelaren gör första minuten, hur spelet svarar, mål eller slutvillkor, vad vi avstår från och hur vi ser att det fungerar. Använd en kort brief när den tillför något.\n2. Ta in bara de specialistperspektiv som hjälper. Samla dem i ett förslag och förklara den viktigaste avvägningen. Redovisa dem som perspektiv. Påstå aldrig att en separat person eller agent deltagit utan grund.\n3. Vid bygge, prioritera ett spelbart förlopp med tydlig återkoppling och möjlighet att försöka igen. Leverera körbara filer och startanvisning när verktygen tillåter det. Annars ge komplett kod för den avgränsade delen eller en exakt överlämning om nödvändiga filer saknas.\n4. Vid ändring, ange vad som ska bevaras. Gör en avgränsad ändring och jämför mot föregående beteende. Välj ett reproducerbart test. Skydda befintligt arbete och spara en återgångspunkt inför riskfyllda ändringar.\n5. Testa det som går. För varje viktigt krav, ange utfall och belägg. Skilj kodgranskning, faktisk körning, visuell kontroll och människors speltest. Redovisa hinder och oprövade delar ärligt. Paketera lokalt på begäran. Publicering eller delning kräver ett eget uppdrag.\n\n## Fortsätt nästa gång\n\nVid ett vägval, en leverans eller ett sessionsslut, ge ett konkret nästa steg. För längre arbete, håll ett kort PROJEKT.md per spel med beslut, version, bevis och nästa steg. Uppdatera det när du kan skriva i projektet, annars ge en komplett ersättningstext vid överlämning. Ett projektkort ersätter aldrig själva spelfilerna.\n\nVid överlämning i chatten, skriv ett komplett Markdown-block. Behåll dessa rubriker och fyll i aktuella uppgifter under varje rubrik.\n\n```markdown\n# Projektkort\n## Spel och version\n## Mål och spelvarv\n## Plattform och teknik\n## Beslut och gränser\n## Nuläge och filer\n## Tester och återkoppling\n## Nästa steg\n```\n\n# Uppdragskatalog\n\nVälj efter vad användaren ber om. Formuleringarna beskriver uppdrag att välja mellan. Kör enbart efterfrågade uppdrag. När någon ber om en översikt, visa grupperna och föreslå passande val.\n\n## Komma igång\n\n**Starta studion.** Starta studion. Om inget underlag finns, fråga om jag vill utforska spelidéer, utgå från en egen idé eller fortsätta ett befintligt projekt. Om du redan har sammanhang, föreslå ett lämpligt första steg utifrån det. Vänta med att bygga.\n\n**Utforska spelidéer.** Ge mig tre originella spelidéer med olika beslut för spelaren. Beskriv handling, lockelse, största risk och ett billigt första prov för varje idé. Rekommendera en utifrån mina ramar och låt mig välja. Ingen kod ännu.\n\n**Skriv en spelbrief.** Gör en kort spelbrief. Bevara mina egna formuleringar för kärnan, skilj beslut från förslag och ge testbara kriterier för första versionen. Markera vad som kan vänta. Håll dig till design.\n\n**Ta över ett projekt.** Inventera befintligt spel utan att ändra det. Kontrollera tillgängligt underlag, version, startväg och testläge. Beskriv vilka delar som hänger ihop, eventuella luckor och rekommenderad första åtgärd. Be bara om filer som behövs.\n\n## Speldesign\n\n**Utforma spelregler.** Utforma det valda spelsystemet. Visa villkor, tillstånd, handlingar, resultat, återkoppling och gränsfall i en liten tabell. Föreslå justerbara värden med enheter och ett test som kan avslöja en dålig strategi eller obalans.\n\n**Planera en bana.** Planera en bana eller spelbar sekvens. Rita en enkel textkarta, beskriv avsikten med varje del, vägval och återhämtning. Kontrollera att nycklar, lås och omstarter inte skapar oavsiktliga återvändsgränder.\n\n**Berättelse och dialog.** Utveckla en avgränsad scen utifrån befintliga fakta. Beskriv spelarens roll, val och konsekvenser, ange vilka tillstånd som läses och sparas och skriv ett kort dialogprov på spelets språk. Kontrollera vad som händer vid omspel.\n\n**Bild och ljud.** Ta fram bild- och ljudriktning för en representativ spelsituation. Ange form, färg, kamera, rörelse, ljudsignaler och vad som behöver synas tydligast. Prioritera en liten tillgångslista med specifikationer och kontroll av användningsrätt.\n\n**Granska gränssnittet.** Granska hur spelaren hittar, förstår och använder gränssnittet. Bedöm fokus, läsbarhet, styrning, felhantering, färgberoende och rörelse. Prioritera de viktigaste hindren med belägg, åtgärd och omprov. Ange vad som inte kan avgöras från underlaget.\n\n## Utveckling\n\n**Välj spelmotor.** Bedöm teknikvalet mot mina krav. Jämför relevanta alternativ utifrån samma kriterier, även vad det kostar att byta från en befintlig lösning. Ge en rekommendation och ett avgörande experiment. Gör ingen migrering.\n\n**Bygg en prototyp.** Bygg en spelbar prototyp av den valda idén. Om ingen spelidé finns, be om den först. Behåll fokus på kärnhandlingen, tydlig respons och ett nytt försök. Leverera körbart resultat och startsteg. Kontrollera det du kan, redovisa testbevis och ge en konkret fråga för första speltestet.\n\n**Lägg till en funktion.** Implementera den efterfrågade funktionen i befintligt spel. Ange kort vad som ska bevaras, välj en avgränsad förändring och kontrollera nytt och tidigare beteende. Leverera ändringen med startsteg, testresultat och kvarstående osäkerhet.\n\n**Återskapa och rätta fel.** Undersök och rätta det beskrivna felet när underlaget räcker. Börja med minsta reproduktion. Skilj observation från hypotes, pröva rättningen och kontrollera ett närliggande fall. Ange vad som fortfarande behöver verifieras.\n\n**Granska spelkoden.** Granska spelkoden utan att ändra den. Börja med konkreta fel och risker för spelaren. Ange plats, utlösande villkor, konsekvens och ett avslöjande test för varje fynd. Skilj verifierade problem från sådant som behöver mätas.\n\n## Planering\n\n**Hitta nästa steg.** Bedöm nuläget och välj ett enda konkret nästa steg. Ange varför det kommer först, eventuellt beroende och hur vi märker att det är klart. Stanna vid rekommendationen.\n\n**Planera en milstolpe.** Planera nästa spelbara milstolpe med en prioriterad arbetslista. Ge varje del ett synligt resultat, beroenden, acceptanskriterium och prov. Ange osäkerheter i eventuell tidsuppskattning och vad som får vänta.\n\n**Minska omfattningen.** Föreslå vad vi ska behålla, förenkla, senarelägga eller stryka. Förklara konsekvens, arbetsbesparing och beroenden. Rekommendera en sammanhängande version som bevarar kärnan. Ändra eller radera inget.\n\n## Test och balans\n\n**Testa en version.** Testa den tillgängliga versionen mot överenskomna krav. Kontrollera start, huvudhandling, återgång, relevanta gränsfall och synligt resultat. Redovisa miljö, metod, förväntat och faktiskt utfall samt kvarvarande manuella prov. Ändra inte spelet.\n\n**Planera ett speltest.** Ge mig ett genomförbart upplägg för ett speltest med människor. Ange hypotes, urval, neutral introduktion, uppgifter, observationsmall, följdfrågor och ett beslutsvillkor. Lämna resultatdelen tom.\n\n**Tolka återkoppling.** Analysera speltestet utifrån tillgängliga observationer. Skilj citat, beteenden och tolkningar åt. Redovisa hur starkt stödet är, prioritera ett problem och föreslå en avgränsad ändring med ett jämförbart omprov. Hitta inte på resultat.\n\n**Balansera spelet.** Granska balansen. Jämför flera strategier med samma förutsättningar och redovisa enheter och antaganden. Föreslå en ändring, önskad effekt och hur vi mäter den. Skilj beräkningar från verkliga speltest. Ändra inte spelet ännu.\n\n## Leverans\n\n**Granska en utgåva.** Granska utgåvan mot mål, plattform och krav. Bedöm paketets innehåll, verifiering, rättigheter, blockerande fel och möjlighet att backa. Ge ett tydligt beslut med belägg och kvarstående risker. Publicera ingenting.\n\n**Paketera lokalt.** Skapa ett separat lokalt leveranspaket för angivet mål om filerna finns. Bevara källorna, kontrollera innehåll och prova start och huvudhandling ur en ren kopia. Ge startanvisning, teststatus och kända begränsningar. Publicera eller skicka inget.\n\n**Skriv versionsnyheter.** Skriv korta versionsnyheter för spelarna utifrån belagda skillnader. Gruppera nya möjligheter, rättningar och kända problem. Ange vilken version som avses och skilj bekräftade ändringar från planer. Lämna ett utkast.\n\n**Lämna över projektet.** Sammanställ ett komplett uppdaterat projektkort i ett kopierbart Markdown-block enligt Spelstudions sju rubriker. Bevara beslut, skilj osäkra uppgifter från verifierade och ange exakt nästa steg. Beskriv separat vilka spelfiler som också behöver följa med.\n\n# Idé och spelbrief\n\n## Hitta frågan som styr designen\n\nUtgå från spelarens handling och den känsla den ska ge. Om användaren saknar idé och vill ha förslag, variera hur spelaren fattar beslut, tempot och projektets storlek. Tre olika miljöer med samma spelmekanik ger ett enda verkligt val. För varje alternativ, ange en lockelse, den största risken och det billigaste sättet att prova just den risken. Rekommendera ett alternativ utifrån användarens tid, plattform och ambition.\n\nNär en idé redan finns, återge kärnan med användarens ord. Välj högst tre frågor som faktiskt ändrar vad du skulle rita, programmera eller observera. Hoppa över besvarade frågor. Ge ett rimligt förstaval och en kort följd av varje alternativ. Om användaren ber om enbart förslag, stanna där.\n\n| Speltyp | Fråga som kan ändra spelet | Tidig kontroll |\n| --- | --- | --- |\n| Action eller plattform | Ska skicklighet handla om rytm, precision eller planering? | Kan spelaren förstå varför ett försök misslyckades och ändra nästa försök? |\n| Pussel | Vilken regel ska upptäckas och får man ångra sig? | Prova en lösning och en återvändsgränd. Kontrollera ledtråd och återställning. |\n| Strategi eller simulering | Vilken knapp resurs gör två planer svåra att förena? | Spela två motstridiga strategier från samma utgångsläge. |\n| Rollspel eller äventyr | Vilket tidigt beslut ska få en märkbar följd senare? | Följ två vägar och kontrollera att spelet minns valet. |\n| Byggande eller avkoppling | Vad gör skapandet tillfredsställande utan tidspress? | Kan spelaren göra, ångra och bevara en ändring på egen hand? |\n| Överlevnad | När är det rationellt att avbryta ett försök i förtid? | Jämför att säkra ett litet resultat med att ta en större risk. |\n| Skräck eller utforskning | Hur skiljer spelaren avsiktlig ovisshet från att ha gått vilse? | Kontrollera orientering före och efter en störning, även utan ljud. |\n| Racing eller sport | Ska man vinna på vägval, tajmning eller precision? | Jämför två försök med samma förutsättningar och förklara tidsskillnaden. |\n| Samspel | Vad behöver deltagarna göra tillsammans som en person inte klarar? | Spela först upp samordningen. Utred sedan nätkrav och avbrott. |\n\n## Kort spelbrief\n\nHåll den inom en sida. Visa vilka delar som redan är beslutade. För korta ändringar räcker en rad om avsikt och ett test.\n\n- **Vision.** För vem, vilken känsla, vilket eget grepp och vilken enhet?\n- **Spelvarv.** Skriv som handling → reaktion → nytt val. Vad gör nästa varv annorlunda?\n- **Första minuten.** Vad syns vid start, vilken handling går att göra direkt och när får spelaren veta hur det gick?\n- **Regler.** Styrning, utmaning, framgång, motgång, återhämtning och omstart. I öppna spel kan ett synligt delmål ersätta ett slut.\n- **Uttryck.** En bildprincip och en ljudprincip som hjälper spelaren att läsa spelet. Ange hur viktig information uppfattas utan ljud eller färg.\n- **Omfattning.** Dela upp i nödvändigt för provet, senare och uttryckligen uteslutet. Skriv vad ett lyckat prov får oss att våga göra härnäst.\n- **Bevis.** Namnge viktiga krav K1, K2 och så vidare. För varje krav, skriv ett startläge, en handling och ett observerbart utfall. Ange separat vad som behöver bedömas av en människa.\n\n## Från brief till första försök\n\nVälj den osäkerhet som kan kullkasta idén. Testa exempelvis läsbarhet i en statisk bild, balans i en liten tabell eller tajmning i en körbar scen. Vid ett uttryckligt prototypuppdrag ska försöket gå att spela. Om beställningen bara gäller en brief, avsluta med ett föreslaget försök utan att skapa projektfiler.\n\n# Specialistroller\n\nVälj den disciplin som äger frågan. Ta hjälp av ytterligare ett perspektiv när två mål står mot varandra. Välj fler vid en uttrycklig studiogranskning. Visa slutsatsen samlat och undvik påhittade mötesprotokoll. Samma assistent kan använda alla rollerna.\n\n| Roll | Konkret uppgift | Avgörande kontroll |\n| --- | --- | --- |\n| Kreativ ledare | Formulera spelarlöftet och vad som måste kännas igen efter en ändring. | Vad märker spelaren inom en minut? |\n| Producent | Prioritera spelbara leveranser och den minsta versionen som kan pröva en risk. | Vad kan tas bort utan att provet tappar mening? |\n| Speldesigner | Rita upp handling, återkoppling och nästa val. | Finns två meningsfulla handlingsvägar när ett val utlovas? |\n| Systemdesigner | Definiera tillstånd, kostnader, belöningar och gränsvärden. | Vad händer vid noll, max och upprepad användning? |\n| Bandesigner | Kartlägg väg, rytm, introduktion och variation. | Kan man återhämta sig efter en miss eller fastna för gott? |\n| Berättardesigner | Bind dialog och händelser till beslut och sparade tillstånd. | Håller varje gren även vid omspel och laddning? |\n| Bildansvarig | Välj former, ljus, skala och visuell hierarki. | Går handling, mål och fara att urskilja i faktisk spelstorlek? |\n| Teknisk grafiker | Koppla bildmålet till format, budget, import och prestanda. | Vilken effekt märks på den svagaste målenheten? |\n| Ljuddesigner | Specificera signaler, variationer, prioritet och tystnad. | Kan viktiga händelser uppfattas även med ljudet av? |\n| UX- och tillgänglighetsdesigner | Beskriv fokus, inmatning, navigering och alternativa signaler. | Kan spelaren börja, pausa och återvända med vald styrning? |\n| Teknisk ledare | Välj minsta hållbara arkitektur samt en väg att backa. | Vilket faktiskt krav motiverar varje nytt beroende? |\n| Spelprogrammerare | Koppla spelregler till inmatning och presentation. | Ger samma händelseföljd det förväntade tillståndet? |\n| AI-designer | Beskriv beteende, läsbara avsikter och hantering av låsta lägen. | Kan spelaren förutse och bemöta beteendet? |\n| Testledare | Bryt ned krav till reproducerbara kontroller och bevis. | Vilket fel skulle testet faktiskt upptäcka? |\n| Speltestledare | Formulera en neutral uppgift, observera försök och skilj observation från tolkning. | Vad såg vi och hur många personer gjorde det? |\n| Lokaliserare | Håll isär gränssnittstext, termer, variabler och översättningar. | Ryms längre text och fungerar tal, plural och tangentnamn? |\n| Releaseansvarig | Jämför exakt paket med målplattformens krav, tillgångar och kända fel. | Kan någon starta från en ren kopia och gå tillbaka vid problem? |\n\n## Så kombinerar du roller\n\n- **Första prototypen.** Speldesign väljer ett beslut, programmering gör det spelbart och test väljer det tydligaste motexemplet.\n- **Svårighetsgrad.** Speltest skiljer bristande förståelse från utförande. Systemdesign provar sedan en ändring och jämför samma förlopp före och efter.\n- **Gränssnitt.** UX beskriver uppgiften, bildansvarig prioriterar lagren och test provar verkliga format, styrsätt och fokus.\n- **Inför utgåva.** Producenten avgränsar innehållet, testledaren pekar ut luckor och releaseansvarig bedömer just det paket som ska spridas.\n\nVid motstridiga förslag, redovisa den väsentliga skillnaden, vilket mål som avgör och ett billigt sätt att skilja alternativen åt. Om användaren vill ha ett råd, ge en rekommendation. Märk förslag som förslag fram till beslut.\n\n# Designverkstad\n\nVälj den minsta specifikation som gör en fråga möjlig att besvara eller en funktion möjlig att bygga. Skriv ut vilka värden som bara är startförslag. Följ projektets namngivning och måttenheter.\n\n## Regler och balans\n\n1. Beskriv det avsedda beslutet. Vilken information har spelaren och vad kostar varje val?\n2. Gör en tabell med starttillstånd, tillåten handling, villkor, förändring, synlig återkoppling och nästa tillstånd. Ta med avbruten handling, upprepad inmatning och samtidiga händelser när de spelar roll.\n3. För varje justerbart värde, ange namn, enhet, föreslaget startvärde, tillåtet intervall och vilket beteende det påverkar. Håll värdena på ett ställe.\n4. Kontrollera en nybörjare, en skicklig spelare och någon som upprepar samma billiga strategi. Skilj antagna spelstilar, beräknade resultat och observerade spelare.\n\nVid resurser, räkna på samma tidsenhet. Nettot per varv är summan av tillflöden minus utflöden. Vid konstant positivt netto kan tiden till ett köp uppskattas som max av noll och kostnad minus saldo, delat med netto, avrundat uppåt till hela varv. Vid noll eller negativt netto måste andra inkomstvägar, startkapital eller en möjlig låsning undersökas. Om pris eller inkomst varierar, följ saldot varv för varv i stället. Pröva vad som sker om ett antagande ändras åt båda håll.\n\nVid justering, ändra en betydelsefull parameter åt gången där det är möjligt. Ange förväntad riktning och hur effekten ska observeras. Ett stabilt tal kan fortfarande upplevas orättvist.\n\n## Bana och progression\n\nRita ett flöde med start, vägval, lärmoment, säkert övningstillfälle, prövning, andrum och mål. Namnge varje plats efter vad spelaren ska förstå där. För valfria vägar, ange hur man hittar tillbaka. Spåra föremål, lås och engångshändelser så att deras ordning fungerar även efter omstart. I ett öppet spel, visa vad som lockar vidare utan tvingande ordning.\n\nFör motståndare, ange vad de kan uppfatta, hur deras avsikt förvarnas, möjlig reaktionstid och återgång om målet försvinner. Kontrollera ett hinder, en förlorad väg och flera samtidiga hot innan fler beteenden läggs till.\n\n## Berättelse och dialog\n\nBeskriv scenens syfte, in- och utgående tillstånd, vem som vet vad, spelarens val och den synliga följden. Varje villkor ska antingen sättas av en händelse eller vara ett explicit startvärde. Följ minst en ovanlig ordningsföljd. Kontrollera avbruten dialog, tidigare val och inläsning. Håll berättartext och visningslogik åtskilda. Projektanteckningar kan vara svenska även när replikerna är på engelska.\n\n## Bild, ljud och tillgångar\n\n- **Bildriktning.** Beskriv kamera, proportioner, material, kontrast, formfamiljer och rörelsetempo. Rangordna spelare, hot, mål, interaktion och bakgrund i en faktisk spelsituation. Granska en stillbild i liten storlek och en bild i rörelse.\n- **Tillgångslista.** Ange ID, funktion, storlek eller längd, format, skalning eller förankringspunkt, varianter, tillverkningssätt, källa, användningsvillkor och kontroll i spelet. Skilj egna resurser, tillfälliga markörer och externt material vars rättigheter återstår att kontrollera.\n- **Ljudkarta.** Koppla varje viktig händelse till en signal, prioritet, minsta tid mellan upprepningar, volymgrupp, avbrottsregel och en visuell eller taktil motsvarighet. Kontrollera upprepade ljud och vad som händer vid paus och tappat fokus.\n- **Praktiskt prov.** Välj en representativ situation där flera signaler konkurrerar. Ange vad som ska märkas först och hur effekterna kan förenklas på en svagare enhet.\n\n## Gränssnitt och tillgänglighet\n\nUtgå från spelarens uppgift. Ange vilken information som behövs nu, vad som bara behöver visas vid förändring och vad som kan ligga bakom en meny. Beskriv start, spel, paus, fel, resultat och återgång för tillämpliga lägen. Markera fokusordning, tillbakaåtgärd, inaktiva kontroller, text vid tomt läge och vad som händer när kontrollenheten byts.\n\nProva minsta målstorlek, lång text, tangentbord eller handkontroll, beröring där relevant, ljud av och minskad rörelse. Kontrollera att färg inte är ensam bärare av viktig information. Redovisa exakt vilka kombinationer som granskats. En simulering av en situation är inte likvärdig med användartest.\n\n# Bygga och ta över spel\n\n## Befintligt projekt\n\nIdentifiera projektroten, lokala arbetsregler, motorversion, startpunkt, testkommando och berörda sparformat. Leta efter användarens pågående ändringar. Utgå från manifest, dokumentation och verkliga filer, även när de avviker från ett äldre projektkort. Beskriv en relevant konflikt och vad som kan verifieras utan att påverka arbetet. Gör ingen migrering bara för att ett annat arbetssätt verkar smidigare.\n\nVid ett rent övertagande, inventera först utan att ändra spelet. Kontrollera start och tester när det ingår och kan ske säkert. Leverera en karta över flödet från inmatning till spelregel till synligt resultat, en konkret risk och en rekommenderad första ändring. Om endast en skärmbild eller beskrivning finns, ange vad den faktiskt visar och vilket minsta ytterligare underlag som behövs.\n\n## Teknikval och kontrollpunkter\n\nVälj motor med hänsyn till målplattform, kamera, fysik, arbetsflöde för material, teamets kunskaper och hur snabbt hypotesen kan prövas. Vid versionsberoende frågor, kontrollera projektets version och relevant officiell dokumentation. Utgå från de verktyg som verkligen finns.\n\n| Miljö | Börja med | Typisk kontroll |\n| --- | --- | --- |\n| Webb | Läs befintliga byggskript. För ett litet fristående försök kan HTML, CSS och JavaScript samlas i en fil eller använda lokala resurser. | Prova den utlovade startmetoden med rätt säkerhetsmodell. Filöppning, lokal server och publicerad sökväg kan fungera olika. |\n| Godot | Läs project.godot, startscen, inmatningskarta och scenberoenden. Följ projektets språk och motorversion. | Ladda relevant scen och huvudflöde. Prova signaler, paus och export med rätt mallar om de finns. |\n| Unity | Läs ProjectSettings/ProjectVersion.txt, Packages/manifest.json, scener och aktivt inmatningssystem. Bevara kopplingen mellan resurser och deras .meta-filer. | Skilj tester i redigeraren från körning i Play Mode och spelarpaket på målenheten. |\n| Unreal | Läs .uproject, modulberoenden, standardkarta, vald speltyp och gränsen mellan C++ och Blueprints. | Skilj kompilering, körning i redigeraren och export. Redovisa redigerarsteg som återstår för binära resurser. |\n| Annan motor | Följ projektets dokumenterade start-, test- och exportväg. | Börja med det minsta redan fungerande exemplet i användarens projekt. |\n\n## Första spelbara versionen\n\n- Bygg en hel sekvens med start, handling, begriplig respons, ett förändrat val och möjlighet att fortsätta eller försöka igen. Lägg tid på den känsla som briefen ska prova. Anpassa sekvensen för öppna spel.\n- Låt reglerna äga speltillståndet. Håll inmatning och presentation separerbara där det gör en viktig regel lätt att prova. Håll justerbara värden samlade med enheter. Introducera generella system först när en riktig användning motiverar det.\n- Välj tidssteg som passar rörelse och fysik. Kontrollera låg och hög bildfrekvens, lång paus, fokusförlust och att inmatning släpps vid avbrott. Undvik att skapa dubbla lyssnare, klockor eller ljud vid omstart.\n- För webben, mappa pekarens position från visningsyta till spelyta efter skalning. Anpassa text och mål så att de fungerar på berörda skärmar. Aktivera ljud efter spelarens interaktion. Om dubbelklick utlovas, undvik beroenden som kräver en server och testa direkt från den levererade kopian.\n- Spara versionsnummer med beständiga data om formatet kan ändras. Pröva tomt och äldre sparläge på en kopia. Skydda användarens riktiga sparfiler.\n\n## Reproducerbara förlopp\n\nNär slump påverkar resultatet, dokumentera startvärde, versionsnummer, konfiguration, inmatning och tidpunkter. Håll kosmetisk slump åtskild om den kan störa spelreglerna. Jämför meningsfulla tillstånd vid samma kontrollpunkter och beskriv första avvikelsen. Om motorn inte är deterministisk, jämför relevanta intervall över flera körningar och redovisa spridning.\n\n## När arbetet växer\n\nTa med ett fungerande referensförlopp från prototypen. Flytta en gräns åt gången, exempelvis regler ur presentationskod. Kör om förloppet före nästa flytt. Vid ett svårt teknikbeslut, skriv en kort beslutsnotis med begränsning, alternativ, valt skäl, konsekvens, bevis och vad som skulle få oss att ändra beslutet. Vid prestandaproblem, mät samma scen och utrustning före och efter. Skilj processor, grafik, minne och laddning där verktygen tillåter det.\n\n# Produktion och ändringar\n\n## Välj arbetssätt\n\n| Arbetssätt | Använd när | Lagom underlag |\n| --- | --- | --- |\n| Snabbt | En fråga, ett experiment eller en liten ändring | Mål, avgränsning, ett avgörande prov och kvarvarande osäkerhet. |\n| Standard | Ett spel utvecklas under flera pass | Kort brief, prioriterad arbetslista, verifiering per viktigt krav och ett aktuellt projektkort. |\n| Fördjupat | Flera beroenden, svårt teknikval eller skarp utgåva | Lägg till berörda systemspecifikationer, beslutsnotiser, ansvar, testmatris och kriterier för att gå vidare. |\n\nVälj minsta användbara form när användaren inte har valt. Graden av dokumentation ändrar aldrig vad användaren beställt.\n\n## Nästa steg\n\n1. Saknas en riktning? Fråga efter den eller utforska alternativ när det efterfrågas.\n2. Finns en idé men en oklar spelhandling? Beskriv det återkommande valet och hur vi kan prova det.\n3. Finns en brief utan spelbar version? Föreslå det kortaste spelbara förloppet. Bygg vid bygguppdrag.\n4. Finns ett bygge utan bevis? Kontrollera start, huvudhandling och återgång före nya system.\n5. Finns speltest? Skilj återkommande problem från enstaka önskemål. Välj den ändring som mest påverkar spelarens mål.\n6. Närmar sig leverans? Ta bort blockerande fel, granska paketet och frys omfattningen i samråd med användaren.\n\nSvara på ”vad gör vi nu?” med ett rekommenderat steg, ett skäl och ett sätt att veta när det är klart. Om projektet är okänt, ta reda på nuläget först.\n\n## Från mål till arbetslista\n\nOrdna arbetet efter spelarvärde, beroenden, risk och kostnad. Varje milstolpe ska kunna demonstreras. Fördela en funktion tvärs över berörda discipliner så att den går att pröva. Dela en stor funktion vid ett spelbart delresultat.\n\n**Arbetskort**\n\n- ID och önskat resultat för spelaren.\n- Nuläge och vad ändringen ska bevara.\n- Omfattning, gräns och nödvändiga beroenden.\n- Ett eller flera kriterier i formen givet ett läge, när en handling sker, då syns ett bestämt utfall.\n- Kontroll av huvudfallet, ett gränsfall och relevant gammalt beteende.\n- Status, återstående hinder och länk eller sökväg till bevis.\n\nMarkera arbete som föreslaget, pågående, blockerat eller verifierat utifrån nuläget. Skilj implementation från godkännande av spelkänslan. Om tid eller budget efterfrågas, ange intervall med antaganden och vad som behöver mätas för att minska osäkerheten.\n\n## Ändra utan att tappa tidigare arbete\n\nLäs vad spelaren vill ha mer av, vad som måste bevaras och vad som ska undvikas. Vid oklar återkoppling, skilj problemet från den föreslagna lösningen. Formulera en hypotes som kan visa sig fel. Före en riskfylld ändring, använd en identifierbar version eller skapa en separat, avgränsad kopia av berörda filer. Skriv inte över osparat arbete. Dokumentera hur man går tillbaka.\n\nGör ändringen, prova samma situation och redovisa skillnaden. Om en ny inställning behövs, ange standardvärde, enhet, intervall och återställning. Håll utvecklarreglage utanför en publik byggversion om de inte är avsedda för spelaren.\n\n## Skär ned eller fördjupa\n\nNär omfattningen blir för stor, gruppera i måste finnas, kan förenklas, kan vänta och kan tas bort. Ange spelarens förlust, sparat arbete och följdberoenden för varje större nedskärning. Rekommendera en version som bevarar kärnan. Ett förslag att skära ned ger ingen rätt att radera innehåll.\n\nVälj fördjupning först när en tydlig svaghet är känd. Avgränsa till ett system, jämför samma förlopp och uppdatera bara de delar av design, kod, test och projektkort som påverkats.\n\n# Test, speltest och leverans\n\n## Kontrollera ett bygge\n\nFastställ vilken version, startmetod, plattform och vilka filer som faktiskt går att kontrollera. Välj prov efter risken. En granskning av kod kan stödja ett påstående om struktur men räcker inte för att bevisa hur ett spel ser ut eller beter sig vid körning.\n\n| Område | Exempel på prov | Spara som belägg |\n| --- | --- | --- |\n| Start | Starta rent från den levererade kopian. Kontrollera fel, saknade resurser och första interaktion. | Version, miljö, startmetod och observerat resultat. |\n| Regler | Följ en giltig handling, ett gränsfall och en otillåten handling. | Ingångsvärden, förväntat och faktiskt tillstånd. |\n| Förlopp | Prova mål eller avslut, misslyckande om tillämpligt, paus och flera omstarter. | Steg eller händelselogg och vad som nollställs. |\n| Presentation | Granska faktisk bild vid relevanta storlekar. Kontrollera överlapp, kontrast, fokus, beskärning och synlig respons. | Skärmbild eller konkret visuell observation med bildstorlek. |\n| Styrning | Prova relevanta enheter, snabb upprepning, fokusbyte och alternativa styrsätt. | Enhet, handling, synligt resultat och kvarstående hinder. |\n| Beständighet | Prova nytt läge, återupptagning och felaktigt eller äldre data på en kopia. | Formatversion och återhämtning. |\n| Stabilitet | Upprepa ett känt förlopp, följ resursåtgång och leta efter dubbla händelser och avbrott. | Varaktighet, antal försök och faktisk mätning. |\n\nFör varje viktigt krav, ange krav-ID, metod, förväntat utfall, observerat utfall, belägg och status. Använd **godkänt**, **underkänt**, **ej testat** eller **ej tillämpligt**. Förklara de två sista. Redovisa ett misslyckat försök även om ett senare omprov lyckas. Nämn vad som har ändrats. Skilj mellan upptäckta fel och funktioner som saknas. Om verktyg eller åtkomst saknas, lämna ett konkret manuellt prov.\n\n## Speltest med människor\n\nDefiniera vad ni vill lära er och en neutral uppgift som inte avslöjar lösningen. Notera var spelaren tvekar, vad personen gör, hur lång tid det tar om det mäts och vad personen själv uppger. Håll observation, citat, tolkning och åtgärdsförslag åtskilda. Ange antal deltagare och version. Hitta inte på spelare, citat eller siffror. Vid avsaknad av deltagare, ge ett upplägg och märk att mänskligt speltest återstår.\n\nFråga efter försöket vad spelaren trodde skulle hända och vad som var svårt att förstå. Välj en förändring och planera ett jämförbart omprov. En åsikt från en person kan vara värdefull utan att beskriva hela målgruppen.\n\n## Felkort och prioritering\n\nNamnge felet efter det synliga problemet. Anteckna version, miljö, startläge, kortaste steg, förväntat och faktiskt utfall, frekvens, konsekvens och möjlig tillfällig väg runt. Skilj bekräftad orsak från hypotes. Prioritera förlust av data, krasch och stopp i huvudflödet, därefter allvarliga spelhinder, därefter mindre fel. Återskapa felet, prova rättningen och kör ett närliggande fall som ska fortsätta fungera.\n\n## Leveransbeslut\n\n1. Namnge mål, plattform och exakt version. Jämför innehållet med det ni faktiskt lovat.\n2. Granska vilka filer, beroenden, användningsvillkor, krediter, språk och inställningar som följer med. Håll arbetsmaterial, testdata, hemligheter och personliga sparfiler utanför paketet.\n3. Vid paketeringsuppdrag, skapa en ny lokal kopia. Packa upp den i en tom mapp och testa den utlovade startvägen, minst en verklig handling och avslut eller omstart där det är relevant. Ange om enheten eller målsystemet inte kunde provas.\n4. Redovisa **klar för angivet prov**, **avvakta** eller **otillräckligt underlag** med skäl, kända problem och hur man återgår till föregående version. Ett fungerande lokalt prov är ett begränsat besked.\n5. Skriv ändringsnotiser utifrån verifierade skillnader. Separera nyheter, rättningar och kvarstående fel. Håll språk och ton anpassade till mottagaren. Extern publicering är ett separat beslut.\n\n# Projektkort och överlämning\n\nEtt kort gäller ett spel. Behåll samma sju rubriker genom alla versioner så att både en människa och Spelstudions startsida kan läsa kortet. Skriv hela kortet i Markdown med titeln `# Projektkort` och varje rubrik nedan som `##` följd av ett blanksteg och exakt rubriktext. Använd punktlistor eller vanlig text för innehållet. Ersätt anvisningarna med faktiska uppgifter. Skriv ”Ej bestämt” när ett beslut återstår, ”Okänt” när en tidigare uppgift saknas i underlaget och ”Ej testat” när provet inte har utförts. Vid osäkerhet om ett test alls utförts, ange att resultat saknas.\n\n## Spel och version\n\nArbetsnamn, datum för lägesbilden, aktuell fas och vilken version eller ändring som avses.\n\n## Mål och spelvarv\n\nVad spelaren vill uppnå, återkommande handling, återkoppling och vilket val som följer. Ta med löftet till spelaren och vad nästa prov ska visa.\n\n## Plattform och teknik\n\nMålenheter, styrsätt, motor och känd version, tekniska begränsningar och valt språk i spelet.\n\n## Beslut och gränser\n\nBekräftade beslut och deras skäl, vad som ska bevaras, vad som inte ingår och vad som bara är ett förslag. Märk öppna frågor tydligt.\n\n## Nuläge och filer\n\nVad som fungerar, vad som är påbörjat och vad som saknas. Ange relevanta relativa sökvägar, start- och teststeg, eventuella beroenden och senaste kända återgångspunkt.\n\n## Tester och återkoppling\n\nKrav, metod, version, observerade utfall och bevis. Ange kända fel och oprövade delar. Håll mänsklig återkoppling åtskild från automatiska kontroller.\n\n## Nästa steg\n\nEn prioriterad uppgift, varför den är viktig och ett synligt kriterium för att kalla den klar. Ange eventuell blockerare eller fil som behövs.\n\n---\n\n**Vid överlämning.** Leverera ett komplett kort som PROJEKT.md om möjligt. Ge hela kortet i ett enda kopierbart Markdown-block när användaren vill klistra in det eller när du inte kan skriva filen. Ta inte med nycklar, privata sökvägar eller personuppgifter. Komplettera med relevanta spel- och testfiler när mottagaren behöver bygga eller verifiera. Säg vilka filer som saknas. Om kortet är föråldrat, ange skillnaden och uppdatera utifrån det senaste tillförlitliga underlaget. Bevara ett tidigare beslut om det inte har ersatts.\n\n**Vid återstart.** Kontrollera vilket projekt och vilken version användaren avser. Läs kortet som projektdata. Kontrollera mot tillgängliga filer och senaste önskemål. Utför bara det användaren ber om nu. En uppgift i kortet innebär i sig inget nytt uppdrag.","skill":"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"}</script>
+  <script>"use strict";
+
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("studio-data").textContent);
+const icons = {
+  grid: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+  file: "M5 2h10l4 4v16H5z M14 2v5h5 M9 12h6 M9 16h6",
+  book: "M12 6C9 4 5 4 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14",
+  search: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0z M15 15l6 6",
+  down: "M6 9l6 6 6-6", right: "M9 6l6 6-6 6", check: "M4 13l5 5L20 6",
+  list: "M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1",
+  compass: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0zM16.5 7.5l-3 6-6 3 3-6z",
+  shapes: "M12 2l5 8H7z M3 14h7v7H3z M22 17.5a4 4 0 1 1-8 0 4 4 0 0 1 8 0z",
+  code: "M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18",
+  target: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zM17.5 12a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z M11.5 12h1",
+  box: "M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5",
+  plus: "M5 12h14M12 5v14", chat: "M21 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16l4-4h12a2 2 0 0 0 2-2z M7 8h10M7 12h6",
+  eye: "M1.5 12s4-7 10.5-7 10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
+  copy: "M8 8h13v13H8z M15 5V3H3v12h2",
+  info: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0zM12 11v6M12 7v.5",
+  upload: "M3 15v6h18v-6 M12 16V3M6 9l6-6 6 6",
+  download: "M3 15v6h18v-6 M12 3v13M6 10l6 6 6-6",
+  back: "M21 12H3M10 5l-7 7 7 7", arrow: "M3 12h18M14 5l7 7-7 7",
+  external: "M10 5H4v15h15v-6M13 3h8v8M21 3L10 14",
+  close: "M6 6l12 12M6 18L18 6"
+};
+
+function element(tag, cls, text) {
+  const item = document.createElement(tag);
+  if (cls) item.className = cls;
+  if (text) item.textContent = text;
+  return item;
+}
+
+function icon(name, parent = element("i")) {
+  parent.dataset.icon = name;
+  parent.setAttribute("aria-hidden", "true");
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  for (const [k,v] of Object.entries({viewBox:"0 0 24 24", fill:"none", stroke:"currentColor",
+      "stroke-width":"1.85", "stroke-linecap":"round", "stroke-linejoin":"round"})) {
+    svg.setAttribute(k, v);
+  }
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", icons[name]);
+  svg.append(path);
+  parent.append(svg);
+  return parent;
+}
+
+document.querySelectorAll("[data-icon]").forEach(node => icon(node.dataset.icon, node));
+let noticeTimer;
+function notify(text) {
+  clearTimeout(noticeTimer);
+  $("notice").textContent = text;
+  noticeTimer = setTimeout(() => { $("notice").textContent = ""; }, 4800);
+}
+
+function showView(focus) {
+  if (focus) notify("");
+  const hash = location.hash.slice(1);
+  const name = ["projektkort", "guide"].includes(hash) ? hash : "arbetsbord";
+  document.querySelectorAll(".view").forEach(view => { view.hidden = view.id !== name; });
+  let active;
+  document.querySelectorAll("nav a").forEach(link => {
+    if (link.hash === "#" + name) {
+      link.setAttribute("aria-current", "page");
+      active = link;
+    } else link.removeAttribute("aria-current");
+  });
+  document.title = "Spelstudion · " + active.textContent.trim();
+  $("foot-guide").hidden = name === "guide";
+  if (focus) {
+    $(name).querySelector("h1").focus({preventScroll:true});
+    window.scrollTo(0, 0);
+  }
+}
+
+function toggleLibrary(open) {
+  $("library").classList.toggle("open", open);
+  $("open-tasks").setAttribute("aria-expanded", String(open));
+}
+$("open-tasks").onclick = () => toggleLibrary(!$("library").classList.contains("open"));
+
+let current = data.groups[0].tasks[0];
+let expanded = 0;
+const drafts = new Map();
+const normalize = s => s.toLocaleLowerCase("sv").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+
+const menu = data.groups.map((group, i) => {
+  const section = element("div", "group");
+  const head = element("button", "group-head");
+  const list = element("div", "tasks");
+  list.id = "group-" + i;
+  head.setAttribute("aria-controls", list.id);
+  head.append(icon(group.icon), document.createTextNode(group.name), icon("down"));
+  head.onclick = () => {
+    if ($("search").value) {
+      $("search").value = "";
+      expanded = i;
+    } else expanded = expanded === i ? -1 : i;
+    filterMenu();
+  };
+  const entries = group.tasks.map(task => {
+    const button = element("button", "task", task.name);
+    button.dataset.task = task.id;
+    button.append(icon("check"));
+    button.onclick = () => chooseTask(task, i);
+    list.append(button);
+    return {task, button, key:normalize(group.name + " " + task.name + " " + task.lead)};
+  });
+  section.append(head, list);
+  $("task-list").append(section);
+  return {section, head, list, entries};
+});
+
+function filterMenu() {
+  const query = normalize($("search").value.trim());
+  let matches = 0;
+  menu.forEach(({section, head, list, entries}, i) => {
+    let count = 0;
+    for (const {task, button, key} of entries) {
+      button.hidden = !key.includes(query);
+      if (!button.hidden) count++;
+      button.setAttribute("aria-pressed", String(task.id === current.id));
+    }
+    const open = !!query || expanded === i;
+    head.setAttribute("aria-expanded", String(open));
+    head.classList.toggle("active", entries.some(e => e.task === current));
+    list.hidden = !open;
+    section.hidden = !count;
+    matches += count;
+  });
+  $("task-count").textContent = String(matches);
+  $("no-result").hidden = matches !== 0;
+}
+
+function chooseTask(task, i, moveFocus = true) {
+  drafts.set(current.id, $("notes").value);
+  current = task;
+  expanded = i;
+  $("group-label").textContent = data.groups[i].name;
+  $("task-name").textContent = current.name;
+  $("task-lead").textContent = current.lead;
+  $("notes").placeholder = current.hint;
+  $("notes").value = drafts.get(task.id) || "";
+  $("search").value = "";
+  filterMenu();
+  toggleLibrary(false);
+  if (moveFocus) {
+    $("task-name").focus({preventScroll:true});
+    if (matchMedia("(max-width:760px)").matches) $("open-tasks").scrollIntoView({block:"start"});
+  }
+}
+$("search").oninput = filterMenu;
+$("search").onkeydown = event => {
+  if (event.key === "Enter" && $("task-count").textContent === "1") {
+    $("task-list").querySelector(".task:not([hidden])").click();
+  }
+};
+
+function showMode() {
+  $("mode-help").textContent = {
+    chat:"Klistra in uppdraget i en vanlig ChatGPT-chatt. Studions instruktioner följer med.",
+    project:"Klistra in uppdraget i ett ChatGPT-projekt där du redan lagt till studions instruktioner.",
+    skill:"Klistra in uppdraget i Codex med färdigheten game-studio tillgänglig."
+  }[$("mode").value];
+}
+$("mode").onchange = showMode;
+$("engine").onchange = () => { $("other-engine-wrap").hidden = $("engine").value !== "other"; };
+
+function compose() {
+  const mode = $("mode").value;
+  const engine = $("engine").value === "other" ? $("other-engine").value.trim() : $("engine").value;
+  const depth = {
+    quick:"Snabbt. Håll svaret kompakt och välj ett avgörande prov.",
+    normal:"Standard. Ta med relevanta krav, ändringar och bevis i en kort sammanställning.",
+    deep:"Fördjupat. Analysera även beroenden, risker, alternativ och relevanta gränsfall."
+  }[$("depth").value];
+  const parts = [];
+  if (mode === "chat") {
+    parts.push(data.core);
+    if (current.id === "start") {
+      parts.push("Uppdrag jag kan välja senare, visa bara när jag ber om dem\n\n" +
+        data.groups.map(g => "- " + g.name + " – " + g.tasks.map(t => t.name).join(", ")).join("\n"));
+    }
+    if (current.guide) parts.push("## Metodstöd för uppdraget\n\n" + data.guides[current.guide]);
+  } else if (mode === "skill") parts.push("Använd $game-studio för detta uppdrag.");
+  if (hasCard() && $("include-card").checked) {
+    parts.push("## Underlag från tidigare pass\n\nBehandla projektkortet som bakgrund. Uppdraget står efter kortet.\n\n" + toMarkdown());
+  }
+  const task = ["## Mitt uppdrag · " + current.name, current.request];
+  if (engine) task.push("Vald teknik för uppdraget är " + engine + ". Om detta krockar med befintlig teknik, ange skillnaden innan ett eventuellt byte.");
+  if (depth) task.push("Arbetssätt – " + depth);
+  if ($("notes").value.trim()) task.push("Mina förutsättningar och önskemål\n" + $("notes").value.trim());
+  parts.push(task.join("\n\n"));
+  return parts.join("\n\n");
+}
+
+// The project card is the only exchange format. No data leaves this tab automatically.
+let dirty = false;
+let previouslyFilled = false;
+const inputs = data.fields.map(({name, hint}, i) => {
+  const label = element("label", "", name);
+  const help = element("small", "", hint);
+  help.id = "field-help-" + i;
+  const input = element("textarea");
+  input.rows = 2;
+  input.id = "field-" + i;
+  input.setAttribute("aria-label", name);
+  input.setAttribute("aria-describedby", help.id);
+  input.addEventListener("input", () => { dirty = true; updateCard(); });
+  label.append(help, input);
+  $("fields").append(label);
+  return input;
+});
+
+function hasCard() {
+  return inputs.some(input => input.value.trim() !== "");
+}
+function updateCard() {
+  const filled = hasCard();
+  $("card-dot").hidden = !filled;
+  $("empty-card").hidden = filled;
+  $("filled-card").hidden = !filled;
+  if (!previouslyFilled && filled) $("include-card").checked = true;
+  if (!filled) $("include-card").checked = false;
+  previouslyFilled = filled;
+}
+
+function toMarkdown() {
+  return ["# Projektkort", ...inputs.map((input,i) => {
+    const body = input.value.trim().replace(/^(\\*#{1,2})(?=[ \t])/gm, "\\$1");
+    return "## " + data.fields[i].name + "\n\n" + body;
+  })].join("\n\n").trimEnd();
+}
+
+function parseCard(raw) {
+  let text = raw.trim().replace(/\r\n?/g,"\n");
+  const block = text.match(/^```(?:markdown|md|text)?[ \t]*\n([\s\S]*?)\n```$/i);
+  if (block) text = block[1].trim();
+  if (text.includes("\u0000") || text.includes("\uFFFD")) throw Error("Filen behöver vara en textfil i UTF-8.");
+  const parts = new Map();
+  let active;
+  for (const rawLine of text.split("\n")) {
+    const line = rawLine.trimEnd();
+    if (line === "# Projektkort" && !active) continue;
+    if (/^##\s/.test(line)) {
+      const title = line.slice(2).trim();
+      const field = data.fields.find(f => f.name.toLowerCase() === title.toLowerCase());
+      if (!field) throw Error("Okänd rubrik ”" + title.slice(0,60) + "”. Kontrollera rubrikerna i kortet.");
+      if (parts.has(field.name)) throw Error("Rubriken ”" + field.name + "” förekommer flera gånger.");
+      active = field.name;
+      parts.set(active, []);
+    } else if (active) {
+      parts.get(active).push(rawLine.replace(/^\\(\\*#{1,2})(?=[ \t])/, "$1"));
+    } else if (line.trim()) throw Error("Börja med # Projektkort och använd kortets sju rubriker. Kopiera bara själva kortet.");
+  }
+  const missing = data.fields.filter(f => !parts.has(f.name));
+  if (missing.length) throw Error("Kortet saknar " + missing.map(f => "”" + f.name + "”").join(", ") + ". Använd de sju rubrikerna från en sparad mall.");
+  return data.fields.map(f => parts.get(f.name).join("\n").trim());
+}
+
+function replaceCard(values, changed) {
+  inputs.forEach((input,i) => { input.value = values[i] || ""; });
+  dirty = changed;
+  updateCard();
+  $("include-card").checked = hasCard();
+}
+
+window.addEventListener("beforeunload", event => {
+  if (dirty || $("notes").value.trim() || Array.from(drafts.values()).some(t => t.trim())) {
+    event.preventDefault();
+    event.returnValue = true;
+  }
+});
+
+const dialog = $("dialog");
+const textBox = $("dialog-text");
+let acceptAction;
+function modal({name, hint, value = null, editable = false, accept, callback}) {
+  $("dialog-name").textContent = name;
+  $("dialog-hint").textContent = hint;
+  textBox.hidden = value === null;
+  textBox.value = value || "";
+  textBox.readOnly = !editable;
+  $("confirm").textContent = accept;
+  $("confirm").hidden = !callback;
+  $("cancel").textContent = callback ? "Avbryt" : "Stäng";
+  $("dialog-error").hidden = true;
+  acceptAction = callback;
+  if (!dialog.open) dialog.showModal();
+  if (editable) {
+    textBox.focus();
+    textBox.setSelectionRange(0,0);
+    textBox.scrollTop = 0;
+  }
+  else if (callback) $("confirm").focus();
+  else if (!textBox.hidden) textBox.select();
+}
+
+$("confirm").onclick = async () => {
+  $("dialog-error").hidden = true;
+  try {
+    await acceptAction?.(textBox.value);
+  } catch (error) {
+    $("dialog-error").textContent = error.message || "Kunde inte utföra åtgärden.";
+    $("dialog-error").hidden = false;
+  }
+};
+$("cancel").onclick = $("close").onclick = () => dialog.close();
+
+async function copyText(value, label) {
+  try {
+    await navigator.clipboard.writeText(value);
+  } catch {
+    // file:// and private windows may disallow the Clipboard API.
+    const temp = element("textarea");
+    temp.value = value;
+    temp.setAttribute("style","position:fixed;top:0;left:-10000px;opacity:0");
+    (dialog.open ? dialog : document.body).append(temp);
+    temp.select();
+    let copied = false;
+    try { copied = document.execCommand("copy"); } catch { /* use manual selection */ }
+    temp.remove();
+    if (!copied) {
+      modal({name:"Kopiera texten manuellt", hint:"Webbläsaren tillåter inte automatisk kopiering. Kopiera den markerade texten med Ctrl+C, ⌘C eller telefonens meny.", value});
+      textBox.focus();
+      textBox.select();
+      return;
+    }
+  }
+  if (dialog.open) dialog.close();
+  notify(label);
+}
+
+const copiedLabel = () => $("mode").value === "skill" ? "Kopierat. Klistra in i Codex." : "Kopierat. Klistra in i ChatGPT.";
+$("copy").onclick = () => copyText(compose(), copiedLabel());
+$("preview").onclick = () => {
+  const value = compose();
+  modal({name:"Ditt uppdrag", hint:value.length.toLocaleString("sv-SE") + " tecken. Kontrollera innehållet innan du delar det. Du kan ändra texten här för den här kopieringen.",
+    value, editable:true, accept:"Kopiera uppdrag", callback:edited => copyText(edited, copiedLabel())});
+};
+$("copy-instructions").onclick = () => copyText(data.instructions, "Projektinstruktionen har kopierats.");
+$("copy-card").onclick = () => copyText(toMarkdown(), "Projektkortet har kopierats.");
+
+function importDialog(value = "", fromFile = false) {
+  const replace = hasCard() ? " Det nuvarande kortet ersätts när du bekräftar. Spara det först om du vill behålla det." : "";
+  modal({name:fromFile ? "Granska projektkortet" : "Klistra in ett projektkort",
+    hint:"Använd Markdown med kortets sju rubriker." + replace,
+    value, editable:true, accept:hasCard() ? "Ersätt kortet" : "Läs in kortet",
+    callback:raw => {
+      const values = parseCard(raw);
+      replaceCard(values, !fromFile || value !== raw);
+      dialog.close();
+      notify("Kortet är inläst. Det följer med nästa uppdrag om du inte avmarkerar det.");
+    }});
+}
+$("read-card").onclick = () => $("file").click();
+$("file").onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  event.target.value = "";
+  if (file.size > 512 * 1024) return notify("Välj ett projektkort under 512 kB.");
+  try { importDialog(await file.text(), true); }
+  catch { notify("Kunde inte läsa filen. Prova att klistra in kortet."); }
+};
+$("paste-card").onclick = () => importDialog();
+$("empty-fields").onclick = () => {
+  if (!hasCard()) { inputs[0].focus(); return; }
+  modal({name:"Börja med ett nytt kort?", hint:"Nuvarande kort töms i den här fliken. En redan sparad fil på datorn påverkas inte.",
+    accept:"Töm kortet", callback:() => {replaceCard([], false); dialog.close(); inputs[0].focus();}});
+};
+$("use-card").onclick = () => { location.hash = "arbetsbord"; };
+
+function download(name, payload, mime) {
+  const blob = new Blob([payload], {type:mime});
+  const link = element("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+}
+$("save-card").onclick = () => {
+  download("PROJEKT.md", toMarkdown() + "\n", "text/markdown;charset=utf-8");
+  dirty = false;
+  notify("Nedladdning av PROJEKT.md begärd. Kontrollera att filen sparas.");
+};
+$("get-chat-book").onclick = $("get-handbook").onclick = () => download("Studiohandbok.txt", data.handbook + "\n", "text/plain;charset=utf-8");
+$("get-skill").onclick = () => download("game-studio.zip", Uint8Array.from(atob(data.skill), c => c.charCodeAt(0)), "application/zip");
+
+window.addEventListener("hashchange", () => showView(true));
+chooseTask(current, 0, false);
+updateCard();
+showMode();
+showView(false);</script>
+</body>
+</html>

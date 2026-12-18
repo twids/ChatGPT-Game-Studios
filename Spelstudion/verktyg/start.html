@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Spelstudion · Arbetsbord</title>
+  <style>/*STUDIO_STYLE*/</style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#arbetsbord">
+        <svg width="40" height="40" viewBox="0 0 42 42" aria-hidden="true">
+          <rect x="1" y="1" width="40" height="40" rx="12" fill="#5342ed"/>
+          <path fill="#fff" d="M11 11h20v5H16v3h15v12H11v-5h15v-3H11z"/>
+          <path fill="#d7ff70" d="M29 5h4v3h3v4h-3v3h-4v-3h-3V8h3z"/>
+        </svg>
+        Spelstudion
+      </a>
+      <nav aria-label="Huvudmeny">
+        <a href="#arbetsbord"><i data-icon="grid"></i>Arbetsbord</a>
+        <a href="#projektkort"><i data-icon="file"></i>Projektkort<span id="card-dot" hidden></span></a>
+        <a href="#guide"><i data-icon="book"></i>Kom igång</a>
+      </nav>
+      <span class="local"><span></span>Körs lokalt</span>
+    </div>
+  </header>
+  <noscript>Startsidan behöver JavaScript. Utan JavaScript kan du använda textfilerna i mappen ChatGPT.</noscript>
+  <main class="wrap">
+    <section id="arbetsbord" class="view desk" aria-label="Arbetsbord">
+      <aside class="library card" id="library">
+        <div class="shelf-head">
+          <h2>Välj uppdrag</h2>
+          <span id="task-count" class="count"></span>
+        </div>
+        <label class="search"><i data-icon="search"></i><input id="search" type="search" placeholder="Sök uppdrag" aria-label="Sök uppdrag"></label>
+        <div id="task-list"></div>
+        <p id="no-result" hidden>Inga träffar. Prova ett annat sökord.</p>
+      </aside>
+      <div class="work">
+        <button id="open-tasks" class="secondary wide" aria-controls="library" aria-expanded="false"><i data-icon="list"></i>Välj uppdrag<i data-icon="down"></i></button>
+        <article class="card composer">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow" id="group-label"></p>
+              <h1 id="task-name" tabindex="-1"></h1>
+              <p id="task-lead"></p>
+            </div>
+            <!--STUDIO_ILLUSTRATION-->
+          </div>
+          <div class="form-area">
+            <div class="label-row"><label for="notes">Vad ska studion veta?</label><small>Valfritt</small></div>
+            <textarea id="notes" rows="4" spellcheck="true"></textarea>
+            <div class="duo">
+              <label>Spelmotor
+                <select id="engine">
+                  <option value="">Öppet eller befintligt val</option>
+                  <option>Webb</option><option>Godot</option><option>Unity</option><option>Unreal Engine</option>
+                  <option value="other">Annan motor</option>
+                </select>
+              </label>
+              <label>Arbetssätt
+                <select id="depth">
+                  <option value="">Anpassa till uppgiften</option>
+                  <option value="quick">Snabbt</option>
+                  <option value="normal">Standard</option>
+                  <option value="deep">Fördjupat</option>
+                </select>
+              </label>
+            </div>
+            <label id="other-engine-wrap" hidden>Vald motor eller version<input type="text" id="other-engine" autocomplete="off"></label>
+            <div class="attach">
+              <div id="empty-card"><a href="#projektkort"><i data-icon="plus"></i>Lägg till projektkort</a><small>För ett pågående spel</small></div>
+              <div id="filled-card" hidden><label><input type="checkbox" id="include-card"> Ta med projektkortet</label><a href="#projektkort">Granska kortet</a></div>
+            </div>
+            <div class="actions">
+              <label class="destination"><span class="sr">Mottagare</span><i data-icon="chat"></i>
+                <select id="mode">
+                  <option value="chat">Vanlig ChatGPT-chatt</option>
+                  <option value="project">Projekt med studion</option>
+                  <option value="skill">Codex med studion</option>
+                </select>
+              </label>
+              <button id="preview" class="secondary"><i data-icon="eye"></i>Visa text</button>
+              <button id="copy" class="primary"><i data-icon="copy"></i>Kopiera uppdrag</button>
+            </div>
+          </div>
+        </article>
+        <div id="mode-note" class="note"><i data-icon="info"></i><span id="mode-help"></span></div>
+      </div>
+    </section>
+    <section id="projektkort" class="view narrow" aria-labelledby="project-title" hidden>
+      <div class="intro">
+        <p class="eyebrow">Mellan arbetspass</p>
+        <h1 id="project-title" tabindex="-1">Projektkort</h1>
+        <p>Samla läget för ett spel. Läs in ett kort från ChatGPT eller fyll i det du vet. Spara en egen fil per spel och bifoga själva spelfilerna separat när de behövs.</p>
+      </div>
+      <div class="card project">
+        <div class="project-toolbar">
+          <button class="secondary" id="read-card"><i data-icon="upload"></i>Öppna fil</button>
+          <input type="file" id="file" hidden accept=".txt,.md,text/plain,text/markdown">
+          <button class="secondary" id="paste-card"><i data-icon="file"></i>Klistra in kort</button>
+          <button class="ghost" id="empty-fields"><i data-icon="plus"></i>Nytt kort</button>
+        </div>
+        <div id="fields"></div>
+        <div class="card-footer">
+          <button id="use-card" class="ghost"><i data-icon="back"></i>Till arbetsbordet</button>
+          <button class="secondary" id="copy-card"><i data-icon="copy"></i>Kopiera kort</button>
+          <button class="primary" id="save-card"><i data-icon="download"></i>Spara PROJEKT.md</button>
+        </div>
+      </div>
+      <p class="note"><i data-icon="info"></i>Kortet finns bara i den här fliken tills du sparar det. När du byter spel, spara först och läs sedan in det andra spelets kort.</p>
+    </section>
+    <section id="guide" class="view narrow" aria-labelledby="guide-title" hidden>
+      <div class="intro">
+        <p class="eyebrow">Snabbguide</p>
+        <h1 id="guide-title" tabindex="-1">Kom igång</h1>
+        <p>Spelstudion förbereder uppdrag som du själv klistrar in i ChatGPT eller Codex. Allt på den här sidan körs lokalt. Inget skickas automatiskt.</p>
+      </div>
+      <article class="card guide">
+        <div class="guide-index">01</div>
+        <div><h2>Prova i en vanlig chatt</h2>
+          <p>Välj ett uppdrag på arbetsbordet och behåll <b>Vanlig ChatGPT-chatt</b>. Klicka på <b>Kopiera uppdrag</b> och klistra in texten i ChatGPT. Grundinstruktionen och stödet för uppgiften följer med.</p>
+          <p>Du kan också bifoga <b>Studiohandbok.txt</b> i chatten och skriva <b>”Använd Studiohandbok.txt. Starta studion.”</b></p>
+          <div class="row"><a class="primary" href="#arbetsbord"><i data-icon="grid"></i>Öppna arbetsbordet</a><button id="get-chat-book" class="secondary"><i data-icon="download"></i>Studiohandbok.txt</button></div>
+        </div>
+      </article>
+      <article class="card guide">
+        <div class="guide-index">02</div>
+        <div><h2>Återanvänd i ett ChatGPT-projekt</h2>
+          <ol>
+            <li>Skapa ett projekt i ChatGPT, gärna ett per spel. Öppna <b>Projektinställningar</b> i menyn med tre punkter.</li>
+            <li>Klistra in projektinstruktionen i fältet för instruktioner. Behåll även egna regler som du vill ska gälla.</li>
+            <li>Lägg till <b>Studiohandbok.txt</b> som projektkälla. Skriv sedan <b>Starta studion</b> i projektet eller välj <b>Projekt med studion</b> på arbetsbordet.</li>
+          </ol>
+          <div class="row"><button id="copy-instructions" class="primary"><i data-icon="copy"></i>Kopiera instruktionen</button><button id="get-handbook" class="secondary"><i data-icon="download"></i>Studiohandbok.txt</button></div>
+          <p class="source"><a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI om projekt <i data-icon="external"></i></a></p>
+        </div>
+      </article>
+      <article class="card guide">
+        <div class="guide-index">03</div>
+        <div><h2>Använd som färdighet</h2>
+          <p><b>ChatGPT.</b> Om ditt konto har uppladdning under Plugins → Skills → Add kan du prova att lägga till game-studio.zip där. Du kan också använda projektmetoden ovan. Tillgången varierar mellan konton.</p>
+          <p><b>Codex.</b> Öppna den uppackade studiomappen eller lägg mappen <code>game-studio</code> från färdighetsfilen i <code>.agents/skills/</code> i ett befintligt projekt. Bevara befintliga instruktioner. Välj <code>$game-studio</code> när den visas.</p>
+          <button id="get-skill" class="secondary"><i data-icon="download"></i>game-studio.zip</button>
+          <p class="source"><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt" target="_blank" rel="noopener noreferrer">Skills i ChatGPT <i data-icon="external"></i></a> <a href="https://learn.chatgpt.com/docs/build-skills" target="_blank" rel="noopener noreferrer">Färdigheter i Codex <i data-icon="external"></i></a></p>
+        </div>
+      </article>
+      <article class="card guide">
+        <div class="guide-index"><i data-icon="file"></i></div>
+        <div><h2>Fortsätt i en ny chatt</h2>
+          <p>Be om uppdraget <b>Lämna över projektet</b>. Klistra in svaret under Projektkort och spara det som <code>PROJEKT.md</code>. Öppna kortet igen när du vill fortsätta. Kontrollera alltid vad som följer med i uppdraget innan du delar det.</p>
+          <a href="#projektkort" class="secondary"><i data-icon="file"></i>Öppna projektkort</a>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap"><span>Spelstudion <span class="version">1.0</span></span><a id="foot-guide" href="#guide">Så använder du studion <i data-icon="arrow"></i></a></footer>
+  <dialog id="dialog" aria-labelledby="dialog-name">
+    <div class="dialog-body">
+      <div class="dialog-header"><h2 id="dialog-name"></h2><button class="icon-button" id="close" aria-label="Stäng"><i data-icon="close"></i></button></div>
+      <p id="dialog-hint"></p>
+      <textarea id="dialog-text" rows="13" spellcheck="false" aria-labelledby="dialog-name"></textarea>
+      <p id="dialog-error" role="alert" hidden></p>
+      <div class="end-row"><button id="cancel" class="secondary">Avbryt</button><button id="confirm" class="primary"></button></div>
+    </div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script type="application/json" id="studio-data"><!--STUDIO_DATA--></script>
+  <script>/*STUDIO_CODE*/</script>
+</body>
+</html>

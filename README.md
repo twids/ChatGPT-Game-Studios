@@ -1,3 +1,30 @@
+# ChatGPT Game Studios · Spelstudion
+
+En svensk spelstudio för **ChatGPT och Codex**. Välj bland 25 uppdrag för att gå från en idé till en spelbar prototyp, granska ett befintligt spel eller förbereda en utgåva. Ett projektkort håller reda på beslut, filer och tester mellan arbetspassen.
+
+**[Ladda ned Spelstudion (.zip)](https://github.com/twids/ChatGPT-Game-Studios/raw/refs/heads/main/Spelstudion/Spelstudion.zip)** · [Studiohandbok för ChatGPT](Spelstudion/ChatGPT/Studiohandbok.txt) · [Färdighet (.zip)](https://github.com/twids/ChatGPT-Game-Studios/raw/refs/heads/main/Spelstudion/game-studio.zip) · [Hela guiden](Spelstudion/README.md)
+
+## Kom igång
+
+| Var vill du arbeta? | Börja här |
+| --- | --- |
+| ChatGPT | Bifoga [Studiohandbok.txt](Spelstudion/ChatGPT/Studiohandbok.txt) och skriv **Använd Studiohandbok.txt. Starta studion.** |
+| ChatGPT-projekt | Klistra in [projektinstruktionerna](Spelstudion/ChatGPT/Projektinstruktioner.txt) under projektets inställningar och lägg till handboken som projektkälla. |
+| Codex | Öppna mappen [Spelstudion](Spelstudion/) i den klonade eller uppackade kopian. Skriv **Starta studion** eller välj `$game-studio`. |
+
+Vill du se uppdragen först? Packa upp zip-filen och dubbelklicka på **STARTA.html**. Arbetsbordet fungerar lokalt utan server eller API-nyckel. Du väljer själv vilken text du klistrar in i chatten.
+
+![Spelstudions arbetsbord med uppdragslista, val av spelmotor och projektkort](Spelstudion/arbetsbord.png)
+
+Studion använder 17 specialistperspektiv i samma samtal. Dialogen är på svenska och text i spelen är på engelska som standard. Se [uppdragskatalogen](Spelstudion/.agents/skills/game-studio/references/uppdrag.md) och [specialistrollerna](Spelstudion/.agents/skills/game-studio/references/roller.md).
+
+## Om denna fork
+
+Spelstudion finns i [Spelstudion/](Spelstudion/). Den bygger på arbetsidén från [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios). Originalets Claude Code-mall, historik och [MIT-licens](LICENSE) finns kvar.
+
+<details>
+<summary><strong>Claude Code Game Studios · Original README in English</strong></summary>
+
 <p align="center">
   <h1 align="center">Claude Code Game Studios</h1>
   <p align="center">
@@ -525,3 +552,5 @@ Sponsorships help fund time spent maintaining skills, adding new agents, keeping
 ## License
 
 MIT License. See [LICENSE](LICENSE) for details.
+
+</details>
